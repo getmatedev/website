@@ -2,6 +2,19 @@
   "name": "website",
   "private": true,
   "version": "0.0.0",
+  "author": {
+    "name": "Walter Zalazar",
+    "url": "https://github.com/walterzalazar"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getmatedev/website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/getmatedev/website/issues"
+  },
+  "homepage": "https://github.com/getmatedev/website",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
