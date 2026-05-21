@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MotionInit from '../../components/MotionInit.astro';
+---
+
+<BaseLayout title="Get Started with Mate" description="Quick start guide for the Mate language.">
+  <section class="motion-reveal">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Docs</p>
+    <h1 class="mt-2 text-4xl font-extrabold">Get started in minutes.</h1>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">Use the playground to learn the language model first, then move into parser and grammar workflows when you are ready to customize compiler behavior.</p>
+  </section>
+
+  <section class="motion-grid mt-10 grid gap-4 md:grid-cols-2">
+    <article class="motion-card glass rounded-2xl p-6">
+      <h2 class="text-xl font-bold">1. Open the playground</h2>
+      <p class="mt-3 text-sm text-[var(--muted)]">Start with <a class="font-semibold text-[var(--accent)]" href="/playground">/playground</a> and edit a snippet. You will see syntax, parse tree, captures, and rendered output in one place.</p>
+    </article>
+    <article class="motion-card glass rounded-2xl p-6">
+      <h2 class="text-xl font-bold">2. Understand the loop</h2>
+      <p class="mt-3 text-sm text-[var(--muted)]">Each change is parsed and compiled. This language-first loop is the foundation for reliable UI transformation workflows.</p>
+    </article>
+    <article class="motion-card glass rounded-2xl p-6 md:col-span-2">
+      <h2 class="text-xl font-bold">3. Scale with the monorepo</h2>
+      <p class="mt-3 text-sm text-[var(--muted)]">When you need deeper control, evolve grammar under <code class="font-['IBM_Plex_Mono'] text-xs">src/tree-sitter-mate</code> and parser under <code class="font-['IBM_Plex_Mono'] text-xs">src/parser</code>, then sync artifacts for the playground.</p>
+    </article>
+  </section>
+
+  <MotionInit />
+</BaseLayout>
