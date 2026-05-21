@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MotionInit from '../components/MotionInit.astro';
+
+const features = [
+  {
+    title: 'Language + Components',
+    text: 'Compose UI primitives with predictable syntax that maps cleanly to compiled web components.',
+  },
+  {
+    title: 'Syntax Highlighting',
+    text: 'Powered by Mate highlighter and grammar captures, aligned with tree-sitter parse output.',
+  },
+  {
+    title: 'AST Inspection',
+    text: 'Inspect parsed nodes and ranges while editing to understand exactly what the compiler sees.',
+  },
+  {
+    title: 'Runtime Safety',
+    text: 'Compile in WASM and render in sandboxed preview for fast, isolated iteration.',
+  },
+  {
+    title: 'Monorepo Friendly',
+    text: 'Packages for parser, grammar, playground, and addons can evolve independently.',
+  },
+  {
+    title: 'Workflow-Oriented',
+    text: 'Built around quick write-parse-compile cycles to boost frontend architecture experiments.',
+  },
+];
+---
+
+<BaseLayout title="Mate Features" description="Core capabilities of the Mate language and ecosystem.">
+  <section class="motion-reveal">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Features</p>
+    <h1 class="mt-2 text-4xl font-extrabold">Built for language-driven frontend engineering.</h1>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">From grammar authoring to runtime compilation, Mate keeps the entire pipeline visible and controllable so your team can reason about UI behavior, not just templates.</p>
+  </section>
+
+  <section class="motion-grid mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {features.map((feature) => (
+      <article class="motion-card glass rounded-2xl p-5">
+        <h2 class="text-lg font-bold">{feature.title}</h2>
+        <p class="mt-2 text-sm text-[var(--muted)]">{feature.text}</p>
+      </article>
+    ))}
+  </section>
+
+  <MotionInit />
+</BaseLayout>
