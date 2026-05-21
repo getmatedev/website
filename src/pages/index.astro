@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MotionInit from '../components/MotionInit.astro';
+---
+
+<BaseLayout title="Mate Language" description="Compiler-first UI language with browser playground and WASM runtime.">
+  <section class="w-full">
+    <div>
+      <p class="mb-4 inline-flex rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-1 text-xs font-semibold tracking-[0.16em] text-[var(--muted)]">LANGUAGE + COMPILER + PLAYGROUND</p>
+      <h1 class="hero-title text-balance text-4xl font-extrabold leading-[0.95] md:text-7xl">Build interactive UI with <span class="text-[var(--accent)]">Mate</span> and ship compiler-grade output.</h1>
+      <p class="hero-sub mt-6 max-w-2xl text-xl text-[var(--muted)] md:text-2xl">Mate combines template ergonomics, parser tooling, and a live playground powered by WebAssembly so teams can prototype and validate UI logic in real time.</p>
+      <div class="hero-cta mt-8 flex flex-wrap gap-3">
+        <a href="/playground" class="rounded-xl bg-[var(--text)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1a2740]">Open Playground</a>
+        <a href="/docs/get-started" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent)]">Get Started</a>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-6 text-sm font-medium text-[var(--muted)]">
+        <p><span class="text-[var(--text)]">Tree-sitter</span> powered syntax + AST</p>
+        <p><span class="text-[var(--text)]">WASM</span> compilation in browser</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="motion-reveal mt-12 glass rounded-3xl p-6">
+    <p class="font-['IBM_Plex_Mono'] text-xs uppercase tracking-wider text-[var(--muted)]">mate snippet</p>
+    <div class="mt-4 grid gap-4 md:grid-cols-[1.1fr_1fr]">
+      <pre class="overflow-auto rounded-2xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-sm leading-6 text-[#c8ecff]"><code id="hero-snippet"></code></pre>
+      <div class="rounded-2xl border border-[var(--line)] bg-white p-4">
+        <p class="mb-2 font-['IBM_Plex_Mono'] text-[11px] uppercase tracking-[0.08em] text-[var(--muted)]">live preview</p>
+        <div id="hero-live-demo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="motion-grid mt-20 grid gap-4 md:grid-cols-3">
+    <article class="motion-card glass rounded-2xl p-5">
+      <h2 class="text-lg font-bold">Parser-Aware Tooling</h2>
+      <p class="mt-2 text-sm text-[var(--muted)]">Tree-sitter grammar and captures are first-class, enabling robust syntax intelligence.</p>
+    </article>
+    <article class="motion-card glass rounded-2xl p-5">
+      <h2 class="text-lg font-bold">WASM Compilation</h2>
+      <p class="mt-2 text-sm text-[var(--muted)]">Run compile flows in browser with deterministic output and instant feedback loops.</p>
+    </article>
+    <article class="motion-card glass rounded-2xl p-5">
+      <h2 class="text-lg font-bold">Live Playground</h2>
+      <p class="mt-2 text-sm text-[var(--muted)]">Edit Mate source, inspect parse tree, and preview generated web components side by side.</p>
+    </article>
+  </section>
+
+  <section class="motion-reveal mt-10 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Learning Path</p>
+    <h2 class="mt-2 text-3xl font-bold">From simple rendering to async UI state.</h2>
+    <p class="mt-3 max-w-3xl text-[var(--muted)]">These examples come from `tests/src`, ordered from lower to higher complexity to show how Mate scales naturally.</p>
+
+    <div class="mt-6 space-y-6">
+      <article class="rounded-2xl border border-[var(--line)] bg-white p-4">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold">1) Transform text with import</h3>
+          <a id="story-link-uppercase" href="/playground" class="rounded-lg border border-[var(--line)] px-3 py-1.5 text-sm font-semibold transition hover:border-[var(--accent)]">Open in playground</a>
+        </div>
+        <div class="grid gap-4 md:grid-cols-[1.1fr_1fr]">
+          <pre class="overflow-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-sm leading-6 text-[#c8ecff]"><code id="story-code-uppercase" class="mate-code"></code></pre>
+          <div class="rounded-xl border border-[var(--line)] bg-white p-4">
+            <p class="mb-2 font-['IBM_Plex_Mono'] text-[11px] uppercase tracking-[0.08em] text-[var(--muted)]">live output</p>
+            <div id="story-live-uppercase"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-2xl border border-[var(--line)] bg-white p-4">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold">2) Branch UI with toggle state</h3>
+          <a id="story-link-toggle" href="/playground" class="rounded-lg border border-[var(--line)] px-3 py-1.5 text-sm font-semibold transition hover:border-[var(--accent)]">Open in playground</a>
+        </div>
+        <div class="grid gap-4 md:grid-cols-[1.1fr_1fr]">
+          <pre class="overflow-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-sm leading-6 text-[#c8ecff]"><code id="story-code-toggle" class="mate-code"></code></pre>
+          <div class="rounded-xl border border-[var(--line)] bg-white p-4">
+            <p class="mb-2 font-['IBM_Plex_Mono'] text-[11px] uppercase tracking-[0.08em] text-[var(--muted)]">live output</p>
+            <div id="story-live-toggle"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-2xl border border-[var(--line)] bg-white p-4">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold">3) Async fetch + interactive data</h3>
+          <a id="story-link-pokemon" href="/playground" class="rounded-lg border border-[var(--line)] px-3 py-1.5 text-sm font-semibold transition hover:border-[var(--accent)]">Open in playground</a>
+        </div>
+        <div class="grid gap-4 md:grid-cols-[1.1fr_1fr]">
+          <pre class="overflow-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-sm leading-6 text-[#c8ecff]"><code id="story-code-pokemon" class="mate-code"></code></pre>
+          <div class="rounded-xl border border-[var(--line)] bg-white p-4">
+            <p class="mb-2 font-['IBM_Plex_Mono'] text-[11px] uppercase tracking-[0.08em] text-[var(--muted)]">live output</p>
+            <div id="story-live-pokemon"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="motion-reveal mt-16 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-8">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Why Mate</p>
+    <h2 class="mt-2 text-3xl font-bold">A language designed for fast UI experimentation with compiler confidence.</h2>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">Mate connects authoring, parsing, compiling, and previewing in one feedback cycle. You are not just rendering strings; you are iterating over structured language artifacts that scale with product complexity.</p>
+  </section>
+
+  <MotionInit />
+  <script>
+    import { Mate } from '@getmate/mate';
+
+    const snippet = `let count = 0
+
+<div class="counter">
+  <h1>Welcome to Mate</h1>
+  <p>Clicks: {count}</p>
+  <button onclick={count++}>Click</button>
+</div>`;
+
+    const container = document.getElementById('hero-live-demo');
+    const heroSnippetCode = document.getElementById('hero-snippet');
+
+    const escapeHtml = (value) => value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    const tokenRules = [
+      { type: 'string', regex: /'[^'\n]*'|"[^"\n]*"/g, style: 'color:#c7f0ff' },
+      { type: 'mustache', regex: /\{[^}\n]*\}/g, style: 'color:#ffb4d2' },
+      { type: 'tag', regex: /<\/?[a-zA-Z][^>\n]*>/g, style: 'color:#7aa2d8' },
+      { type: 'keyword', regex: /\b(let|await|import|from|if|else|return)\b/g, style: 'color:#66c2ff' },
+      { type: 'number', regex: /\b\d+(?:\.\d+)?\b/g, style: 'color:#b9dcae' },
+    ];
+
+    const renderHighlightedMate = async (codeElement, source) => {
+      if (!codeElement) return;
+      try {
+        const matches = [];
+
+        tokenRules.forEach((rule, priority) => {
+          for (const match of source.matchAll(rule.regex)) {
+            matches.push({
+              start: match.index,
+              end: match.index + match[0].length,
+              text: match[0],
+              style: rule.style,
+              priority,
+            });
+          }
+        });
+
+        matches.sort((a, b) => a.start - b.start || a.priority - b.priority || b.end - a.end);
+
+        let html = '';
+        let cursor = 0;
+
+        for (const token of matches) {
+          if (token.start < cursor) continue;
+          html += escapeHtml(source.slice(cursor, token.start));
+          html += `<span style="${token.style}">${escapeHtml(token.text)}</span>`;
+          cursor = token.end;
+        }
+
+        html += escapeHtml(source.slice(cursor));
+        codeElement.innerHTML = html;
+      } catch {
+        codeElement.textContent = source;
+      }
+    };
+
+    const mountSnippet = async (target, source) => {
+      const { compile } = await Mate();
+      const componentName = `hero-mate-demo-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      const compiled = compile(source, componentName).replace("from 'lit'", "from 'https://esm.sh/lit'");
+
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.textContent = compiled;
+      document.body.appendChild(script);
+
+      target.innerHTML = '';
+      target.appendChild(document.createElement(componentName));
+    };
+
+    if (container) {
+      mountSnippet(container, snippet).catch((error) => {
+        container.textContent = `Demo failed: ${error.message}`;
+      });
+    }
+
+    renderHighlightedMate(heroSnippetCode, snippet);
+
+    const storyUppercase = `import _ from 'https://esm.sh/lodash'
+
+<p>{_.toUpper('Hello, World!')}</p>`;
+
+    const storyToggle = `let toggle = false
+
+<div>
+  <button onclick={!toggle}>Change toggle</button>
+  {#if toggle}
+    <p>toggle is true</p>
+  {else}
+    <p>toggle is false</p>
+  {/if}
+</div>`;
+
+    const storyPokemon = `let pokemonSelected = 'ditto'
+let pokemon = await fetch(\`https://pokeapi.co/api/v2/pokemon/\${pokemonSelected}\`).then(x => x.json())
+
+<div>
+  <button onclick={() => pokemonSelected='clefairy'}>Show Clefairy</button>
+  <button onclick={(event) => pokemonSelected='ditto'}>Show Ditto</button>
+  <img src={pokemon?.sprites?.other?.dream_world?.front_default} />
+  <p>{pokemonSelected}</p>
+</div>`;
+
+    const stories = [
+      {
+        codeId: 'story-code-uppercase',
+        liveId: 'story-live-uppercase',
+        linkId: 'story-link-uppercase',
+        snippet: storyUppercase,
+      },
+      {
+        codeId: 'story-code-toggle',
+        liveId: 'story-live-toggle',
+        linkId: 'story-link-toggle',
+        snippet: storyToggle,
+      },
+      {
+        codeId: 'story-code-pokemon',
+        liveId: 'story-live-pokemon',
+        linkId: 'story-link-pokemon',
+        snippet: storyPokemon,
+      },
+    ];
+
+    stories.forEach(({ codeId, liveId, linkId, snippet }) => {
+      const codeEl = document.getElementById(codeId);
+      const liveEl = document.getElementById(liveId);
+      const linkEl = document.getElementById(linkId);
+
+      if (codeEl) {
+        renderHighlightedMate(codeEl, snippet);
+      }
+
+      if (liveEl) {
+        mountSnippet(liveEl, snippet).catch((error) => {
+          liveEl.textContent = `Demo failed: ${error.message}`;
+        });
+      }
+
+      if (linkEl) {
+        linkEl.href = `/playground?snippet=${encodeURIComponent(snippet)}`;
+      }
+    });
+
+  </script>
+</BaseLayout>
