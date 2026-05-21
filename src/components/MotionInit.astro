@@ -1,0 +1,20 @@
+<script>
+  import { animate, inView, stagger } from 'motion';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion) {
+    animate('.hero-title', { opacity: [0, 1], y: [24, 0] }, { duration: 0.75, easing: 'ease-out' });
+    animate('.hero-sub', { opacity: [0, 1], y: [16, 0] }, { duration: 0.65, delay: 0.2, easing: 'ease-out' });
+    animate('.hero-cta', { opacity: [0, 1], y: [12, 0] }, { duration: 0.6, delay: 0.35, easing: 'ease-out' });
+
+    inView('.motion-grid', (element) => {
+      const cards = element.querySelectorAll('.motion-card');
+      animate(cards, { opacity: [0, 1], y: [14, 0] }, { delay: stagger(0.08), duration: 0.5 });
+    });
+
+    inView('.motion-reveal', (element) => {
+      animate(element, { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, easing: 'ease-out' });
+    });
+  }
+</script>
