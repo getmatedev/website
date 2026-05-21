@@ -33,18 +33,18 @@ const nav = [
   </head>
   <body>
     <div class="shell-pattern min-h-screen">
-      <header class="sticky top-0 z-20 border-b border-[var(--line)] bg-[color-mix(in_srgb,white_84%,transparent)] backdrop-blur">
+      <header class="sticky top-0 z-20 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_86%,transparent)] backdrop-blur">
         <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 md:px-8">
           <a href="/" class="flex items-center gap-3 font-semibold tracking-tight">
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--accent)] text-sm font-bold text-white">M</span>
+            <img src="/mate-logo.png" alt="Mate logo" class="h-9 w-9 rounded-xl object-cover" />
             <span>Mate Language</span>
           </a>
           <nav class="hidden items-center gap-6 text-sm font-medium text-[var(--muted)] md:flex">
             {nav.map((item) => (
-              <a class="transition-colors hover:text-[var(--text)]" href={item.href}>{item.label}</a>
+              <a class="transition-colors hover:text-[var(--accent)]" href={item.href}>{item.label}</a>
             ))}
           </nav>
-          <a href="/playground" class="rounded-xl bg-[var(--text)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1c2a40]">Try Mate</a>
+          <a href="/playground" class="rounded-xl bg-[#7abf9d] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#69ae8d]">Try Mate</a>
         </div>
       </header>
       <main class="mx-auto w-full max-w-6xl px-5 py-10 md:px-8 md:py-16">
