@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Mate Playground" description="Run Mate playground with parser and WASM in the browser.">
+  <section class="mb-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Playground</p>
+    <h1 class="mt-2 text-4xl font-extrabold">Try Mate live in your browser.</h1>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">This playground runs the Mate compilation workflow with WASM artifacts and parser tooling so you can inspect and iterate in real time.</p>
+  </section>
+
+  <section class="glass rounded-xl p-1 md:p-2">
+    <div id="playground-root" class="h-[75vh] min-h-[620px] overflow-hidden rounded-lg bg-white"></div>
+  </section>
+
+  <script>
+    import { createPlayground } from '@getmate/playground';
+
+    const rootId = 'playground-root';
+    const params = new URLSearchParams(window.location.search);
+    const snippet = params.get('snippet') || undefined;
+
+    createPlayground(rootId, snippet).catch((error) => {
+      const root = document.getElementById(rootId);
+      if (root) {
+        root.innerHTML = `<div style="padding:16px;font-family:monospace;color:#b42318;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;">Failed to load playground: ${error.message}</div>`;
+      }
+      console.error(error);
+    });
+  </script>
+</BaseLayout>
