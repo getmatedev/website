@@ -1,3 +1,10 @@
+## [1.1.2](https://github.com/getmatedev/website/compare/v1.1.1...v1.1.2) (2026-05-22)
+
+
+### Bug Fixes
+
+* **nav:** highlight active section in navbar ([8b5c573](https://github.com/getmatedev/website/commit/8b5c573d0276ba4a8a853f1a10eded3a00155dfe))
+
 ## [1.1.1](https://github.com/getmatedev/website/compare/v1.1.0...v1.1.1) (2026-05-22)
 
 
