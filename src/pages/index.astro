@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MotionInit from '../components/MotionInit.astro';
+import packageJson from '../../package.json';
+
+const mateVersion = packageJson.dependencies['@getmate/mate'] ?? 'unknown';
 ---
 
 <BaseLayout title="Mate Language" description="Compiler-first UI language with browser playground and WASM runtime.">
@@ -9,9 +12,10 @@ import MotionInit from '../components/MotionInit.astro';
       <p class="mb-4 inline-flex rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-1 text-xs font-semibold tracking-[0.16em] text-[var(--muted)]">LANGUAGE + COMPILER + PLAYGROUND</p>
       <h1 class="hero-title text-balance text-4xl font-extrabold leading-[0.95] md:text-7xl">Build interactive UI with <span class="text-[var(--accent)]">Mate</span> and ship compiler-grade output.</h1>
       <p class="hero-sub mt-6 max-w-2xl text-xl text-[var(--muted)] md:text-2xl">Mate combines template ergonomics, parser tooling, and a live playground powered by WebAssembly so teams can prototype and validate UI logic in real time.</p>
-      <div class="hero-cta mt-8 flex flex-wrap gap-3">
+      <div class="hero-cta mt-8 flex flex-wrap items-center gap-3">
         <a href="/playground" class="rounded-xl bg-[#7abf9d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#69ae8d]">Open Playground</a>
         <a href="/docs/get-started" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent)] hover:bg-[var(--surface-alt)]">Get Started</a>
+        <p class="pl-1 font-['IBM_Plex_Mono'] text-xs font-normal text-[var(--muted)] md:pl-3">Mate v{mateVersion}</p>
       </div>
       <div class="mt-8 flex flex-wrap gap-6 text-sm font-medium text-[var(--muted)]">
         <p><span class="text-[var(--text)]">Tree-sitter</span> powered syntax + AST</p>
