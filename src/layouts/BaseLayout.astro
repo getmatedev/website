@@ -19,6 +19,15 @@ const nav = [
   { href: '/playground', label: 'Playground' },
   { href: '/about', label: 'About' },
 ];
+
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActiveLink = (href: string) => {
+  if (href === '/') {
+    return normalizedPath === '/';
+  }
+
+  return normalizedPath === href || normalizedPath.startsWith(`${href}/`);
+};
 ---
 
 <!doctype html>
@@ -65,9 +74,17 @@ const nav = [
             <span>Mate Language</span>
           </a>
           <div class="hidden items-center gap-4 md:flex">
-            <nav class="flex items-center gap-6 text-sm font-medium text-[var(--muted)]">
+            <nav class="flex items-center gap-3 text-sm font-medium text-[var(--muted)]">
             {nav.map((item) => (
-              <a class="transition-colors hover:text-[var(--accent)]" href={item.href}>{item.label}</a>
+              <a
+                class={`rounded-lg px-3 py-2 transition-colors ${isActiveLink(item.href)
+                  ? 'border border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--text)]'
+                  : 'hover:bg-[var(--surface-alt)] hover:text-[var(--text)]'}`}
+                href={item.href}
+                aria-current={isActiveLink(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
             ))}
             </nav>
           </div>
