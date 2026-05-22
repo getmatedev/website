@@ -1,3 +1,10 @@
+## [1.1.1](https://github.com/getmatedev/website/compare/v1.1.0...v1.1.1) (2026-05-22)
+
+
+### Bug Fixes
+
+* **web:** use mate PNG as favicon and social icon ([15ea706](https://github.com/getmatedev/website/commit/15ea7066291e764dc9effebfe8e4f723c157bd5f))
+
 # [1.1.0](https://github.com/getmatedev/website/compare/v1.0.0...v1.1.0) (2026-05-22)
 
 
