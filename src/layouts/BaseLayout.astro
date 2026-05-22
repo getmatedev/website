@@ -9,7 +9,7 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
-const ogImageUrl = Astro.site ? new URL('/favicon.svg', Astro.site).toString() : null;
+const ogImageUrl = Astro.site ? new URL('/mate-logo.png', Astro.site).toString() : null;
 const mateVersion = packageJson.dependencies['@getmate/mate'] ?? 'unknown';
 
 const nav = [
@@ -45,8 +45,9 @@ const nav = [
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
 
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/mate-logo.png" />
+    <link rel="shortcut icon" href="/mate-logo.png" />
+    <link rel="apple-touch-icon" href="/mate-logo.png" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

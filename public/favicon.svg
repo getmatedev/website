@@ -1,4 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mate Language">
-  <rect width="64" height="64" rx="14" fill="#3a7ff4"/>
-  <path fill="#ffffff" d="M16 46V18h8l8 12 8-12h8v28h-8V31l-8 11-8-11v15h-8z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Mate Language">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#c6f0d6"/>
+      <stop offset="100%" stop-color="#b7e7c8"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#bg)"/>
+
+  <path
+    d="M118 80c29 0 54 7 54 15s-25 15-54 15-54-7-54-15 25-15 54-15zm-53 25h106l9 72c2 20-12 35-34 39-9 1-18 2-28 2s-19-1-28-2c-22-4-36-19-34-39l9-72z"
+    fill="#2f4943"
+  />
+
+  <ellipse cx="118" cy="93" rx="35" ry="8" fill="#b5eac8"/>
+
+  <path d="M132 103l47-53c5-6 13-6 17-2 4 4 4 12-2 18l-46 52z" fill="#2f4943"/>
+
+  <path
+    d="M38 83c-11 0-16 7-16 17v14c0 9 5 15 16 16v-14c-3-1-5-2-5-6V104c0-4 2-6 5-7V83zm180 0c11 0 16 7 16 17v14c0 9-5 15-16 16v-14c3-1 5-2 5-6V104c0-4-2-6-5-7V83z"
+    fill="#2f4943"
+  />
 </svg>
