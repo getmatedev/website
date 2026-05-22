@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import packageJson from '../../package.json';
 
 interface Props {
   title: string;
@@ -9,6 +10,7 @@ interface Props {
 const { title, description } = Astro.props;
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
 const ogImageUrl = Astro.site ? new URL('/favicon.svg', Astro.site).toString() : null;
+const mateVersion = packageJson.dependencies['@getmate/mate'] ?? 'unknown';
 
 const nav = [
   { href: '/', label: 'Home' },
@@ -61,12 +63,16 @@ const nav = [
             <img src="/mate-logo.png" alt="Mate logo" class="h-9 w-9 rounded-xl object-cover" />
             <span>Mate Language</span>
           </a>
-          <nav class="hidden items-center gap-6 text-sm font-medium text-[var(--muted)] md:flex">
+          <div class="hidden items-center gap-4 md:flex">
+            <nav class="flex items-center gap-6 text-sm font-medium text-[var(--muted)]">
             {nav.map((item) => (
               <a class="transition-colors hover:text-[var(--accent)]" href={item.href}>{item.label}</a>
             ))}
-          </nav>
-          <a href="/playground" class="rounded-xl bg-[#7abf9d] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#69ae8d]">Try Mate</a>
+            </nav>
+          </div>
+          <a href="/playground" class="rounded-xl bg-[#7abf9d] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#69ae8d]">
+            Try Mate <span class="font-['IBM_Plex_Mono'] text-[10px] font-normal">v{mateVersion}</span>
+          </a>
         </div>
       </header>
       <main class="mx-auto w-full max-w-6xl px-5 py-10 md:px-8 md:py-16">
