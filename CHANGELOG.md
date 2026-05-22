@@ -1,3 +1,11 @@
+# [1.1.0](https://github.com/getmatedev/website/compare/v1.0.0...v1.1.0) (2026-05-22)
+
+
+### Features
+
+* **web:** restore Mate version beside homepage CTA buttons ([74f27c5](https://github.com/getmatedev/website/commit/74f27c505c81b0f78b70497c806601eb72c660ab))
+* **web:** show Mate version in Try Mate button ([90aaa7e](https://github.com/getmatedev/website/commit/90aaa7e837cc93095b9d341a62748e13cad32041))
+
 # 1.0.0 (2026-05-21)
 
 
