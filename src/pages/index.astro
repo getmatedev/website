@@ -108,7 +108,7 @@ const mateVersion = packageJson.dependencies['@getmate/mate'] ?? 'unknown';
 
   <MotionInit />
   <script>
-    import { Mate } from '@getmate/mate';
+    import { Matec } from '@getmate/mate';
 
     const snippet = `let count = 0
 
@@ -171,7 +171,7 @@ const mateVersion = packageJson.dependencies['@getmate/mate'] ?? 'unknown';
     };
 
     const mountSnippet = async (target, source) => {
-      const { compile } = await Mate();
+      const { compile } = await Matec();
       const componentName = `hero-mate-demo-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
       const compiled = compile(source, componentName).replace("from 'lit'", "from 'https://esm.sh/lit'");
 

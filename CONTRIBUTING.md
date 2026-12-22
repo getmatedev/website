@@ -21,6 +21,18 @@ bun run test:e2e
 See `playwright.config.ts` for the test server setup. Report the website revision,
 Mate/playground dependency versions, browser, and failing URL with test results.
 
+To exercise browser behavior against an already running dev server or a deployed
+site, set an explicit URL. This mode connects to that server without starting the
+build/preview command:
+
+```bash
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:4321 bun run test:e2e
+```
+
+Development-server results complement the production build/preview gate. When
+testing a locally assembled runtime candidate, record that override explicitly;
+it is separate evidence from testing packages downloaded unchanged from npm.
+
 ## Content and runtime changes
 
 - Keep the getting-started page focused on the installed CLI workflow.

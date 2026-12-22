@@ -1,27 +1,52 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MotionInit from '../../components/MotionInit.astro';
+import packageJson from '../../../package.json';
+
+const mateVersion = packageJson.dependencies['@getmate/mate'];
+const installCommands = `bunx --package @getmate/mate@${mateVersion} mate create my-app
+cd my-app
+bun install
+bun pm trust @getmate/mate @getmate/compiler
+bun run dev`;
+const previewCommands = `bun run build
+bun run preview`;
 ---
 
 <BaseLayout title="Get Started with Mate" description="Quick start guide for the Mate language.">
   <section class="motion-reveal">
     <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Docs</p>
-    <h1 class="mt-2 text-4xl font-extrabold">Get started in minutes.</h1>
-    <p class="mt-4 max-w-3xl text-[var(--muted)]">Use the playground to learn the language model first, then move into parser and grammar workflows when you are ready to customize compiler behavior.</p>
+    <h1 class="mt-2 text-4xl font-extrabold">Create your first Mate application.</h1>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">Start with the installed CLI or explore the <a class="font-semibold text-[var(--accent)]" href="/playground">browser playground</a>. This guide follows the Mate {mateVersion} package set selected for the website.</p>
+    <p class="mt-3 max-w-3xl text-sm text-[var(--muted)]">The public alpha is under validation. Check the <a class="font-semibold text-[var(--accent)]" href="https://github.com/getmatedev/mate/issues/102">release readiness tracker</a> for verified artifacts and current installation results.</p>
   </section>
 
   <section class="motion-grid mt-10 grid gap-4 md:grid-cols-2">
     <article class="motion-card glass rounded-2xl p-6">
-      <h2 class="text-xl font-bold">1. Open the playground</h2>
-      <p class="mt-3 text-sm text-[var(--muted)]">Start with <a class="font-semibold text-[var(--accent)]" href="/playground">/playground</a> and edit a snippet. You will see syntax, parse tree, captures, and rendered output in one place.</p>
+      <h2 class="text-xl font-bold">1. Prepare your environment</h2>
+      <p class="mt-3 text-sm text-[var(--muted)]">Use Bun 1.3.13 or newer and Node.js 22. Native release targets are macOS ARM64, Linux x64 GNU, and Windows x64 MSVC.</p>
+      <p class="mt-3 text-sm text-[var(--muted)]">Rust and Emscripten are compiler-contributor tools; the installed CLI consumes packaged runtimes.</p>
     </article>
     <article class="motion-card glass rounded-2xl p-6">
-      <h2 class="text-xl font-bold">2. Understand the loop</h2>
-      <p class="mt-3 text-sm text-[var(--muted)]">Each change is parsed and compiled. This language-first loop is the foundation for reliable UI transformation workflows.</p>
+      <h2 class="text-xl font-bold">2. Create and run an application</h2>
+      <pre class="mt-4 overflow-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]"><code>{installCommands}</code></pre>
+      <p class="mt-3 text-sm text-[var(--muted)]">Open the URL printed by the dev server. Click the counter, then edit <code>src/counter.mate</code> and save to exercise the development loop.</p>
     </article>
     <article class="motion-card glass rounded-2xl p-6 md:col-span-2">
-      <h2 class="text-xl font-bold">3. Scale with the monorepo</h2>
-      <p class="mt-3 text-sm text-[var(--muted)]">When you need deeper control, evolve grammar under <code class="font-['IBM_Plex_Mono'] text-xs">src/tree-sitter-mate</code> and parser under <code class="font-['IBM_Plex_Mono'] text-xs">src/parser</code>, then sync artifacts for the playground.</p>
+      <h2 class="text-xl font-bold">3. Verify the production preview</h2>
+      <pre class="mt-4 overflow-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]"><code>{previewCommands}</code></pre>
+      <p class="mt-3 text-sm text-[var(--muted)]">Open the preview URL and verify the counter again. Record your Mate version with <code>bun run mate --version</code> when reporting results.</p>
+    </article>
+    <article class="motion-card glass rounded-2xl p-6 md:col-span-2">
+      <h2 class="text-xl font-bold">4. Share your results</h2>
+      <p class="mt-3 text-sm text-[var(--muted)]">Include the exact package and starter versions, operating system, architecture, Bun/Node versions, reproduction steps, and relevant output. Small reproductions help us distinguish compiler behavior from integration or documentation issues.</p>
+      <ul class="mt-4 space-y-2 text-sm text-[var(--accent)]">
+        <li><a href="https://github.com/getmatedev/mate/issues/new/choose">Report a compiler or CLI issue</a></li>
+        <li><a href="https://github.com/getmatedev/templates/issues/new/choose">Report a starter issue</a></li>
+        <li><a href="https://github.com/getmatedev/website/issues/new/choose">Report a website issue</a></li>
+        <li><a href="https://github.com/getmatedev/mate/blob/main/vault/docs/language/mate-spec/known-gaps.md">Read known language gaps</a></li>
+      </ul>
+      <p class="mt-4 text-sm text-[var(--muted)]">Contributing to the compiler? Start with <a class="font-semibold text-[var(--accent)]" href="https://github.com/getmatedev/mate/blob/main/CONTRIBUTING.md">the contributor guide</a>. Grammar and Rust sources live under <code>packages/tree-sitter-mate/dev</code> and <code>packages/compiler/dev</code>.</p>
     </article>
   </section>
 
