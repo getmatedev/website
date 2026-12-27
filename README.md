@@ -6,6 +6,9 @@
 
 Official Mate website, built with Astro.
 
+Source is licensed under [MIT](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md)
+for setup, verification, and reporting guidance.
+
 ## Local Development
 
 ```bash
@@ -19,3 +22,24 @@ bun run dev
 - `bun run build`: builds the production site
 - `bun run preview`: previews the production build
 - `bun run test:e2e`: runs Playwright E2E tests
+
+## Public Alpha
+
+The website package version is separate from the Mate runtime version used by the
+playground. Runtime dependencies, examples, and displayed versions must describe
+the same compatible artifact set.
+
+Follow [the cross-repository coordinator](https://github.com/getmatedev/mate/issues/102)
+for release readiness and [website issues](https://github.com/getmatedev/website/issues/new/choose)
+for documentation or hosted-playground integration reports.
+
+### Published runtime and deployment
+
+The website uses the public Mate and Playground `0.9.0-beta.2` package set. Internal
+Mate dependencies are pinned by those packages, and the website lockfile records
+the matching highlighter, grammar, compiler, and Vite plugin versions.
+
+The existing CI verifies both the Astro production preview and the Docker image
+used by Dokploy. The image builds with Node.js 22 and Bun 1.3.13 using the frozen
+Bun lockfile. Dokploy deploys merges to `main`; after deployment, verify the public
+site with `PLAYWRIGHT_BASE_URL=https://getmate.dev bun run test:e2e`.

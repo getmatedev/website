@@ -1,12 +1,17 @@
-FROM node:20-alpine AS builder
+FROM oven/bun:1.3.13 AS bun
+
+FROM node:22-bookworm-slim AS builder
+
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
 
 WORKDIR /app
 
-COPY package.json package-lock.json* bun.lock* ./
-RUN npm install --ignore-scripts
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
 COPY . .
-RUN npm run build
+RUN bun run build
 
 FROM nginx:1.27-alpine AS runtime
 
