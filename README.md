@@ -47,7 +47,7 @@ for documentation or hosted-playground integration reports.
 
 ### Published runtime and deployment
 
-The website uses the public Mate and Playground `0.9.0-beta.2` package set. Internal
+The website uses the public Mate and Playground `0.9.0-beta.3` package set. Internal
 Mate dependencies are pinned by those packages, and the website lockfile records
 the matching highlighter, grammar, compiler, and Vite plugin versions.
 
