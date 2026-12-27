@@ -1,3 +1,9 @@
+# Changelog
+
+Current versioned release notes are published in
+[GitHub Releases](https://github.com/getmatedev/website/releases).
+The entries below preserve the historical releases through v1.1.2.
+
 ## [1.1.2](https://github.com/getmatedev/website/compare/v1.1.1...v1.1.2) (2026-05-22)
 
 
@@ -43,7 +49,3 @@
 * **web:** build homepage with live Mate snippets ([7bf69a6](https://github.com/getmatedev/website/commit/7bf69a61cc02b80899756d448ac27d101fee8833))
 * **web:** document get-started workflow ([9430b3f](https://github.com/getmatedev/website/commit/9430b3fbdbb5e42858ec0e714a9bedc78a92ce74))
 * **web:** initialize motion-based interactions ([15d92dd](https://github.com/getmatedev/website/commit/15d92dd38bfe6784750fc8cc71cf22c493c60199))
-
-# Changelog
-
-All notable changes to this project will be documented in this file.
