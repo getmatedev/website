@@ -43,12 +43,16 @@ jobs:
       - name: Start deployment image
         run: |
           docker run --detach --name mate-website-ci --publish 127.0.0.1:4185:80 mate-website:ci
-          curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 --max-time 10 http://127.0.0.1:4185/ --output /dev/null
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-connrefused --retry-delay 1 --max-time 10 http://127.0.0.1:4185/ --output /dev/null
 
       - name: Verify deployment image in Chromium
         env:
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:4185
         run: bun run test:e2e
+
+      - name: Show deployment logs on failure
+        if: failure()
+        run: docker logs mate-website-ci 2>&1 || true
 
       - name: Stop deployment image
         if: always()
