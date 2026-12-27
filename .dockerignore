@@ -5,3 +5,7 @@ dist
 npm-debug.log*
 Dockerfile*
 *.md
+.DS_Store
+**/.DS_Store
+test-results
+playwright-report

@@ -45,7 +45,7 @@ test('playground compiles a supplied counter and renders an interactive preview'
   expect(runtimeErrors).toEqual([]);
 });
 
-test('nested counter interpolation stays reactive inside strong markup', async ({ page }) => {
+test('nested counter interpolation stays reactive inside strong markup', async ({ page, baseURL }) => {
   const snippet = `let count = 0
 
 <section class="counter">
@@ -53,6 +53,9 @@ test('nested counter interpolation stays reactive inside strong markup', async (
   <button onclick={count++}>Increment</button>
 </section>`;
   await page.goto(`/playground?snippet=${encodeURIComponent(snippet)}`);
+  const destination = new URL(page.url());
+  expect(destination.origin).toBe(new URL(baseURL!).origin);
+  expect(destination.searchParams.get('snippet')).toBe(snippet);
   const sandbox = page.frameLocator('#playground-root > iframe').locator('#sandbox');
   await expect(sandbox.locator('strong')).toHaveText('0', { timeout: 60000 });
   await sandbox.getByRole('button', { name: 'Increment' }).click();

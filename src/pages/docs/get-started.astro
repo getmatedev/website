@@ -6,7 +6,7 @@ import packageJson from '../../../package.json';
 const mateVersion = packageJson.dependencies['@getmate/mate'];
 const installCommands = `bunx --package @getmate/mate@${mateVersion} mate create my-app
 cd my-app
-bun install
+bun add -d --exact @getmate/mate@${mateVersion}
 bun pm trust @getmate/mate @getmate/compiler
 bun run dev`;
 const previewCommands = `bun run build
@@ -18,7 +18,7 @@ bun run preview`;
     <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Docs</p>
     <h1 class="mt-2 text-4xl font-extrabold">Create your first Mate application.</h1>
     <p class="mt-4 max-w-3xl text-[var(--muted)]">Start with the installed CLI or explore the <a class="font-semibold text-[var(--accent)]" href="/playground">browser playground</a>. This guide follows the Mate {mateVersion} package set selected for the website.</p>
-    <p class="mt-3 max-w-3xl text-sm text-[var(--muted)]">The public alpha is under validation. Check the <a class="font-semibold text-[var(--accent)]" href="https://github.com/getmatedev/mate/issues/102">release readiness tracker</a> for verified artifacts and current installation results.</p>
+    <p class="mt-3 max-w-3xl text-sm text-[var(--muted)]">The public alpha is available through the beta channel. Check the <a class="font-semibold text-[var(--accent)]" href="https://github.com/getmatedev/mate/issues/102">release readiness tracker</a> for verified artifacts and current installation results.</p>
   </section>
 
   <section class="motion-grid mt-10 grid gap-4 md:grid-cols-2">
@@ -44,9 +44,9 @@ bun run preview`;
         <li><a href="https://github.com/getmatedev/mate/issues/new/choose">Report a compiler or CLI issue</a></li>
         <li><a href="https://github.com/getmatedev/templates/issues/new/choose">Report a starter issue</a></li>
         <li><a href="https://github.com/getmatedev/website/issues/new/choose">Report a website issue</a></li>
-        <li><a href="https://github.com/getmatedev/mate/blob/main/vault/docs/language/mate-spec/known-gaps.md">Read known language gaps</a></li>
+        <li><a href="https://github.com/getmatedev/mate/blob/beta/vault/docs/language/mate-spec/known-gaps.md">Read known language gaps</a></li>
       </ul>
-      <p class="mt-4 text-sm text-[var(--muted)]">Contributing to the compiler? Start with <a class="font-semibold text-[var(--accent)]" href="https://github.com/getmatedev/mate/blob/main/CONTRIBUTING.md">the contributor guide</a>. Grammar and Rust sources live under <code>packages/tree-sitter-mate/dev</code> and <code>packages/compiler/dev</code>.</p>
+      <p class="mt-4 text-sm text-[var(--muted)]">Contributing to the compiler? Start with <a class="font-semibold text-[var(--accent)]" href="https://github.com/getmatedev/mate/blob/beta/CONTRIBUTING.md">the contributor guide</a>. Grammar and Rust sources live under <code>packages/tree-sitter-mate/dev</code> and <code>packages/compiler/dev</code>.</p>
     </article>
   </section>
 

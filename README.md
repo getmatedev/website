@@ -33,15 +33,13 @@ Follow [the cross-repository coordinator](https://github.com/getmatedev/mate/iss
 for release readiness and [website issues](https://github.com/getmatedev/website/issues/new/choose)
 for documentation or hosted-playground integration reports.
 
-### Candidate validation
+### Published runtime and deployment
 
-The `0.8.0` compiler package is missing declared runtime entrypoints. This
-migration must be pinned to the corrected Mate/playground release before it is
-deployed. Local browser checks can exercise an assembled compiler candidate and
-playground source, but those results do not validate the unchanged npm release.
-The nested-interpolation regression also requires regenerated compiler artifacts.
+The website uses the public Mate and Playground `0.9.0-beta.2` package set. Internal
+Mate dependencies are pinned by those packages, and the website lockfile records
+the matching highlighter, grammar, compiler, and Vite plugin versions.
 
-The candidate pins highlighter and grammar dependencies through `overrides`
-because the older Mate packages use wildcard dependencies and the previous
-lockfile retained `0.1.5`. Align or remove those overrides when selecting the
-corrected release; its package set must stay consistent with the direct dependencies.
+The existing CI verifies both the Astro production preview and the Docker image
+used by Dokploy. The image builds with Node.js 22 and Bun 1.3.13 using the frozen
+Bun lockfile. Dokploy deploys merges to `main`; after deployment, verify the public
+site with `PLAYWRIGHT_BASE_URL=https://getmate.dev bun run test:e2e`.

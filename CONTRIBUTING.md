@@ -18,6 +18,10 @@ bun run build
 bun run test:e2e
 ```
 
+CI also builds the repository Dockerfile and runs the browser suite against the
+container. Dokploy deploys merges to `main`, so wait for the PR checks before
+merging and verify the deployed URL afterward.
+
 See `playwright.config.ts` for the test server setup. Report the website revision,
 Mate/playground dependency versions, browser, and failing URL with test results.
 
