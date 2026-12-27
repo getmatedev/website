@@ -23,6 +23,18 @@ bun run dev
 - `bun run preview`: previews the production build
 - `bun run test:e2e`: runs Playwright E2E tests
 
+## Website releases
+
+Website versions are recorded in Git tags and
+[GitHub Releases](https://github.com/getmatedev/website/releases). The private
+package manifest uses `0.0.0-development`; it is not the deployed release version.
+
+After a reviewed PR merges to `main`, the existing Release workflow calculates
+the next version from conventional commits and publishes its tag and release notes.
+Release automation does not commit version or changelog updates to protected
+`main`. The committed [changelog](CHANGELOG.md) preserves the earlier release history.
+See [the release policy](CONTRIBUTING.md#release-policy) for verification steps.
+
 ## Public Alpha
 
 The website package version is separate from the Mate runtime version used by the

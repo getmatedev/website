@@ -37,6 +37,30 @@ Development-server results complement the production build/preview gate. When
 testing a locally assembled runtime candidate, record that override explicitly;
 it is separate evidence from testing packages downloaded unchanged from npm.
 
+## Release policy
+
+Website releases use Git tags and GitHub release notes as their version history.
+The private `package.json` keeps the fixed `0.0.0-development` placeholder, while
+`CHANGELOG.md` retains historical entries through v1.1.2. Current release notes
+are available in [GitHub Releases](https://github.com/getmatedev/website/releases).
+
+The Release workflow runs on pushes to `main` or a manual dispatch on `main`.
+Its explicit semantic-release plugin list analyzes conventional commits, generates
+release notes, and publishes to GitHub. It does not publish an npm package or
+push generated source commits, so it works with `main` requiring pull requests
+using the built-in `GITHUB_TOKEN`.
+
+For a release change:
+
+1. Run `bun install --frozen-lockfile` and `CI=1 bun run test:e2e` locally.
+2. Require the PR's Build and E2E check, including its Docker browser suite, to pass.
+3. Merge the PR, then verify the Release run and the tag's commit against merged `main`.
+4. Verify that the published GitHub release contains the expected version and notes.
+5. After Dokploy deploys, run `PLAYWRIGHT_BASE_URL=https://getmate.dev CI=1 bun run test:e2e`.
+
+The website release version is independent of the Mate runtime version displayed
+on the site, which comes from the pinned runtime dependencies.
+
 ## Content and runtime changes
 
 - Keep the getting-started page focused on the installed CLI workflow.
