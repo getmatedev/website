@@ -35,19 +35,19 @@ Release automation does not commit version or changelog updates to protected
 `main`. The committed [changelog](CHANGELOG.md) preserves the earlier release history.
 See [the release policy](CONTRIBUTING.md#release-policy) for verification steps.
 
-## Public Alpha
+## Runtime Compatibility
 
 The website package version is separate from the Mate runtime version used by the
 playground. Runtime dependencies, examples, and displayed versions must describe
 the same compatible artifact set.
 
-Follow [the cross-repository coordinator](https://github.com/getmatedev/mate/issues/102)
-for release readiness and [website issues](https://github.com/getmatedev/website/issues/new/choose)
+Follow [the latest-publication rollout](https://github.com/getmatedev/mate/issues/129)
+for release verification and [website issues](https://github.com/getmatedev/website/issues/new/choose)
 for documentation or hosted-playground integration reports.
 
 ### Published runtime and deployment
 
-The website uses the public Mate and Playground `0.9.0-beta.3` package set. Internal
+The website uses the public Mate and Playground `0.9.0` package set from latest. Internal
 Mate dependencies are pinned by those packages, and the website lockfile records
 the matching highlighter, grammar, compiler, and Vite plugin versions.
 
