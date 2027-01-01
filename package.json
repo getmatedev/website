@@ -26,8 +26,8 @@
     "release:dry-run": "semantic-release --dry-run --no-ci"
   },
   "dependencies": {
-    "@getmate/mate": "0.11.0",
-    "@getmate/playground": "0.11.0",
+    "@getmate/mate": "0.13.0",
+    "@getmate/playground": "0.13.0",
     "astro": "^5.8.0",
     "motion": "^12.16.0"
   },
