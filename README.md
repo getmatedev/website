@@ -21,6 +21,7 @@ bun run dev
 - `bun run dev`: starts the development server
 - `bun run build`: builds the production site
 - `bun run preview`: previews the production build
+- `bun run test:examples`: compiles the displayed snippet examples with the installed public runtime
 - `bun run test:e2e`: runs Playwright E2E tests
 
 ## Website releases
@@ -47,7 +48,7 @@ for documentation or hosted-playground integration reports.
 
 ### Published runtime and deployment
 
-The website uses the public Mate and Playground `0.10.0` package set from latest. Internal
+The website uses the public Mate and Playground `0.11.0` package set from latest. Internal
 Mate dependencies are pinned by those packages, and the website lockfile records
 the matching highlighter, grammar, compiler, and Vite plugin versions.
 
@@ -55,3 +56,7 @@ The existing CI verifies both the Astro production preview and the Docker image
 used by Dokploy. The image builds with Node.js 22 and Bun 1.3.13 using the frozen
 Bun lockfile. Dokploy deploys merges to `main`; after deployment, verify the public
 site with `PLAYWRIGHT_BASE_URL=https://getmate.dev bun run test:e2e`.
+
+The [snippet composition guide](https://getmate.dev/docs/snippets) shares its displayed
+sources with compiler tests in `src/examples/snippets.mjs`. Browser tests follow its
+playground link, exercise shared reactive captures and editing, and check mobile access.
