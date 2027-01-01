@@ -12,7 +12,9 @@ const metadata = compiler.manifest(manifestExample.source, 'manifest-card', mani
 const excerpt = JSON.stringify(manifestExcerpt(metadata), null, 2);
 const codeClass = "mt-4 max-w-full overflow-x-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]";
 const apiExample = `import { Matec } from '@getmate/mate';
+import { readFile } from 'node:fs/promises';
 
+const source = await readFile('src/manifest-card.mate', 'utf8');
 const compiler = await Matec();
 const metadata = compiler.manifest(source, 'manifest-card', 'src/manifest-card.mate');
 console.log(metadata.publicApi.props);`;
@@ -77,7 +79,7 @@ bunx mate manifest src/manifest-card.mate
 bunx mate manifest src/manifest-card.mate --output manifest-card.json`}</code></pre>
       <p class="mt-4 text-sm leading-7 text-[var(--muted)]">The CLI prints only JSON by default. With an output path it writes that file; invalid source exits before replacing an existing output. The native equivalent is <code>matec src/manifest-card.mate --manifest</code>.</p>
       <pre class={codeClass}><code>{apiExample}</code></pre>
-      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">The JS/WASM API returns the same schema and throws <code>SyntaxError</code> for invalid source. Ranges are zero-based UTF-16 positions with exclusive ends. The CLI derives the component name from the file stem; the Playground uses the stable name <code>custom-component</code>.</p>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">This Node example loads a source string from disk; browser callers can pass the text from an editor. The JS/WASM API returns the same schema and throws <code>SyntaxError</code> for invalid source. Ranges are zero-based UTF-16 positions with exclusive ends. The CLI derives the component name from the file stem; the Playground uses the stable name <code>custom-component</code>.</p>
     </section>
 
     <section id="editing" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
