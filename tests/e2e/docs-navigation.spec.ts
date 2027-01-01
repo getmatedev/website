@@ -33,6 +33,12 @@ for (const [name, viewport] of [
     await expect(page.getByRole('heading', { name: 'Compose with snippets.' })).toBeVisible();
     await expect(docs).toHaveAttribute('aria-current', 'page');
 
+    await docs.click();
+    await page.getByRole('main').getByRole('link', { name: 'Static checks and diagnostics', exact: true }).click();
+    await expect(page).toHaveURL(/\/docs\/check\/?$/);
+    await expect(page.getByRole('heading', { name: 'Find errors before running code.' })).toBeVisible();
+    await expect(docs).toHaveAttribute('aria-current', 'page');
+
     await page.goto('/');
     await page.getByRole('main').getByRole('link', { name: 'Read the Docs', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Mate documentation.', exact: true })).toBeVisible();

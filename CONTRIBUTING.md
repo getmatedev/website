@@ -72,6 +72,9 @@ on the site, which comes from the pinned runtime dependencies.
   tests use the real public compiler. Verify invalid-source recovery and mobile
   inspection through `/playground?view=manifest` when changing that guide.
 - Align displayed runtime versions with the packages used by the playground.
+- Keep check-guide sources in `src/examples/check.mjs`; the build and examples tests
+  use the real public checker. Verify coded Unicode ranges, keyboard navigation,
+  invalid-source recovery and mobile layouts through `/docs/check` and Playground.
 - Exercise compile/preview interaction when changing runtime dependencies.
 - Keep source, release, documentation, and reporting links current.
 - Use conventional PR titles and include `## Summary` and `## Test Plan`.

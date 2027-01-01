@@ -3,6 +3,7 @@ import { before, test } from 'node:test';
 import { Matec } from '@getmate/mate';
 import { localSnippet, cardSnippet, parentSnippet } from '../src/examples/snippets.mjs';
 import { manifestExample, inferredExample, manifestExcerpt } from '../src/examples/manifest.mjs';
+import { checkExample, fixedCheckExample } from '../src/examples/check.mjs';
 
 let compiler;
 before(async () => { compiler = await Matec(); });
@@ -48,4 +49,21 @@ test('the guide does not claim evaluated values or enforced types for dynamic de
   assert.equal(prop.required, null);
   const nonExecuting = inferredExample.source.replace("'From a function'", "(() => { throw new Error('must not execute') })()");
   assert.doesNotThrow(() => compiler.manifest(nonExecuting, 'inferred-label'));
+});
+
+test('the displayed invalid example produces the documented code and full Unicode range', () => {
+  const report = compiler.check(checkExample.source, checkExample.filename);
+  assert.equal(report.schemaVersion, 1);
+  assert.deepEqual(report.source, { file: checkExample.filename });
+  assert.equal(report.ok, false);
+  assert.equal(report.diagnostics.length, 1);
+  assert.equal(report.diagnostics[0].code, 'MATE_PROP_READONLY');
+  assert.equal(report.diagnostics[0].severity, 'error');
+  assert.deepEqual(report.diagnostics[0].range, { start: { line: 1, character: 33 }, end: { line: 1, character: 38 } });
+});
+
+test('the documented callback fix keeps props readonly and passes checking and compilation', () => {
+  const report = compiler.check(fixedCheckExample.source, fixedCheckExample.filename);
+  assert.deepEqual(report, { schemaVersion: 1, source: { file: fixedCheckExample.filename }, ok: true, diagnostics: [] });
+  assert.doesNotThrow(() => compiler.compile(fixedCheckExample.source, 'check-counter'));
 });
