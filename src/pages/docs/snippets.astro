@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MotionInit from '../../components/MotionInit.astro';
+import { localSnippet, cardSnippet, parentSnippet } from '../../examples/snippets.mjs';
+import packageJson from '../../../package.json';
+
+const mateVersion = packageJson.dependencies['@getmate/mate'];
+const playgroundUrl = `/playground?${new URLSearchParams({ snippet: localSnippet.source })}`;
+const codeClass = "mt-4 max-w-full overflow-x-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]";
+---
+
+<BaseLayout title="Snippet Composition | Mate" description="Reuse parameterized Mate templates, pass renderable props, and compose implicit children with snippets.">
+  <section class="motion-reveal">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Docs / Composition</p>
+    <h1 class="mt-2 text-4xl font-extrabold">Compose with snippets.</h1>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">A snippet is a reusable template fragment. Declare it once, render it with different arguments, or pass it to another Mate component as a prop.</p>
+    <p class="mt-3 text-sm font-semibold text-[var(--muted)]">Available in Mate {mateVersion}</p>
+    <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
+      <a href={playgroundUrl} class="rounded-xl bg-[var(--text)] px-5 py-3 text-[var(--surface)] transition hover:opacity-90">Try the shared counter</a>
+      <a href="/docs/get-started" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-3 transition hover:border-[var(--accent)]">Set up a Mate project</a>
+    </div>
+  </section>
+
+  <nav aria-label="In this guide" class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
+    <a href="#declare-and-render" class="underline underline-offset-4">Declare and render</a>
+    <a href="#renderable-props" class="underline underline-offset-4">Renderable props and children</a>
+    <a href="#ownership-and-fallback" class="underline underline-offset-4">Ownership and fallback</a>
+    <a href="#v1-boundaries" class="underline underline-offset-4">Supported forms</a>
+  </nav>
+
+  <div class="mt-8 grid min-w-0 gap-6">
+    <section id="declare-and-render" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Declare a fragment, render it twice</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">Place snippet declarations after the component's JavaScript and before its single rendered root. Parameters receive values from each render call; the fragment can also read the surrounding component state.</p>
+      <div id="local-example" class="mt-5 min-w-0">
+        <h3 class="font-['IBM_Plex_Mono'] text-sm font-semibold">{localSnippet.filename}</h3>
+        <pre class={codeClass}><code>{localSnippet.source}</code></pre>
+      </div>
+      <p class="mt-4 max-w-3xl text-sm leading-7 text-[var(--muted)]">Each invocation creates its own button, but both buttons capture the same <code>count</code>. Clicking either updates both labels. The <code>label</code> parameter is different at each call and is read-only.</p>
+      <p class="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">Open the example in the playground to click the buttons, edit the source, and inspect the generated component. Snippets are invoked with <code>{'{@render name(arguments)}'}</code>, rather than as ordinary JavaScript callbacks.</p>
+    </section>
+
+    <section id="renderable-props" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Pass snippets to a component</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">A receiving component declares renderable inputs with <code>props()</code>. Save these two files in your CLI project: the card controls the layout, while the parent supplies its heading and body.</p>
+      <div id="card-example" class="mt-5 min-w-0">
+        <h3 class="font-['IBM_Plex_Mono'] text-sm font-semibold">{cardSnippet.filename}</h3>
+        <pre class={codeClass}><code>{cardSnippet.source}</code></pre>
+      </div>
+      <div id="parent-example" class="mt-6 min-w-0">
+        <h3 class="font-['IBM_Plex_Mono'] text-sm font-semibold">{parentSnippet.filename}</h3>
+        <pre class={codeClass}><code>{parentSnippet.source}</code></pre>
+      </div>
+      <p class="mt-4 max-w-3xl text-sm leading-7 text-[var(--muted)]">The <code>heading</code> input receives the named snippet value. Content between the imported <code>Card</code> tags becomes one implicit, zero-argument <code>children</code> snippet. The Increment button updates the parent's count, so both the heading and child content refresh.</p>
+      <p class="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">Use a prop name such as <code>heading</code> for template content; <code>title</code> remains a reserved host attribute. The language's <code>children</code> binding also preserves the native <code>HTMLElement.children</code> DOM collection.</p>
+    </section>
+
+    <section id="ownership-and-fallback" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Keep ownership and fallback explicit</h2>
+      <ul class="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-[var(--muted)]">
+        <li>Captured state and event expressions belong to the component that declares the snippet. Arguments are evaluated at the receiving render call site.</li>
+        <li>Forwarding a snippet through a wrapper preserves its original owner. Captured reactive state keeps updating the rendered content even when the snippet reference stays the same.</li>
+        <li><code>{'{@render children?.()}'}</code> renders nothing when the value is <code>null</code> or <code>undefined</code>. An absent optional call also skips argument evaluation.</li>
+        <li>Use the existing <code>#if</code> / <code>else</code> blocks for fallback, as the card does for its heading. Fallback depends on whether a snippet is supplied, not whether a supplied snippet happens to render an empty result.</li>
+        <li>Pass children explicitly or write nested content, but do not combine both on the same component. Whitespace and comments alone do not create implicit children.</li>
+      </ul>
+    </section>
+
+    <section id="v1-boundaries" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Supported forms in snippets v1</h2>
+      <ul class="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-[var(--muted)]">
+        <li>Declare snippets at component scope. Nested and exported declarations are outside v1.</li>
+        <li>Use unique, simple, read-only parameters. Defaults, destructuring and rest parameters are outside v1.</li>
+        <li>Render a binding by name. Select a more complex renderable value in a JavaScript binding before using <code>@render</code>.</li>
+        <li>Use snippets between imported Mate components. Projection of external HTML or React children is outside this contract.</li>
+        <li>Composition is independent of Shadow DOM mode. It works with the existing none, open and closed configurations.</li>
+      </ul>
+      <p class="mt-5 text-sm leading-7 text-[var(--muted)]">For precise semantics and verified boundaries, read the <a class="font-semibold underline underline-offset-4" href={`https://github.com/getmatedev/mate/blob/v${mateVersion}/vault/docs/language/mate-spec/05-snippets.md`}>snippet language contract</a> and the <a class="font-semibold underline underline-offset-4" href={`https://github.com/getmatedev/mate/releases/tag/v${mateVersion}`}>Mate {mateVersion} release notes</a>.</p>
+    </section>
+  </div>
+
+  <MotionInit />
+</BaseLayout>

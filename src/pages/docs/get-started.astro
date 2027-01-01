@@ -22,23 +22,28 @@ bun run preview`;
   </section>
 
   <section class="motion-grid mt-10 grid gap-4 md:grid-cols-2">
-    <article class="motion-card glass rounded-2xl p-6">
+    <article class="motion-card glass min-w-0 rounded-2xl p-6">
       <h2 class="text-xl font-bold">1. Prepare your environment</h2>
       <p class="mt-3 text-sm text-[var(--muted)]">Use Bun 1.3.13 or newer and Node.js 22. Native release targets are macOS ARM64, Linux x64 GNU, and Windows x64 MSVC.</p>
       <p class="mt-3 text-sm text-[var(--muted)]">Rust and Emscripten are compiler-contributor tools; the installed CLI consumes packaged runtimes.</p>
     </article>
-    <article class="motion-card glass rounded-2xl p-6">
+    <article class="motion-card glass min-w-0 rounded-2xl p-6">
       <h2 class="text-xl font-bold">2. Create and run an application</h2>
       <pre class="mt-4 overflow-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]"><code>{installCommands}</code></pre>
       <p class="mt-3 text-sm text-[var(--muted)]">Open the URL printed by the dev server. Click the counter, then edit <code>src/counter.mate</code> and save to exercise the development loop.</p>
     </article>
-    <article class="motion-card glass rounded-2xl p-6 md:col-span-2">
+    <article class="motion-card glass min-w-0 rounded-2xl p-6 md:col-span-2">
       <h2 class="text-xl font-bold">3. Verify the production preview</h2>
       <pre class="mt-4 overflow-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]"><code>{previewCommands}</code></pre>
       <p class="mt-3 text-sm text-[var(--muted)]">Open the preview URL and verify the counter again. Record your Mate version with <code>bun run mate --version</code> when reporting results.</p>
     </article>
-    <article class="motion-card glass rounded-2xl p-6 md:col-span-2">
-      <h2 class="text-xl font-bold">4. Share your results</h2>
+    <article class="motion-card glass min-w-0 rounded-2xl p-6 md:col-span-2">
+      <h2 class="text-xl font-bold">4. Compose with snippets</h2>
+      <p class="mt-3 text-sm text-[var(--muted)]">Reuse parameterized template fragments, pass renderable props, and supply child content to imported Mate components.</p>
+      <a href="/docs/snippets" class="mt-4 inline-block text-sm font-semibold text-[var(--text)] underline underline-offset-4">Learn snippet composition</a>
+    </article>
+    <article class="motion-card glass min-w-0 rounded-2xl p-6 md:col-span-2">
+      <h2 class="text-xl font-bold">5. Share your results</h2>
       <p class="mt-3 text-sm text-[var(--muted)]">Include the exact package and starter versions, operating system, architecture, Bun/Node versions, reproduction steps, and relevant output. Small reproductions help us distinguish compiler behavior from integration or documentation issues.</p>
       <ul class="mt-4 space-y-2 text-sm text-[var(--accent)]">
         <li><a href="https://github.com/getmatedev/mate/issues/new/choose">Report a compiler or CLI issue</a></li>

@@ -14,6 +14,7 @@ bun run dev
 Before submitting changes, verify the production site and browser routes:
 
 ```bash
+bun run test:examples
 bun run build
 bun run test:e2e
 ```
@@ -65,6 +66,8 @@ on the site, which comes from the pinned runtime dependencies.
 
 - Keep the getting-started page focused on the installed CLI workflow.
 - Verify Mate examples against the language sources and fixtures in the Mate repository.
+- Keep snippet-guide sources in `src/examples/snippets.mjs`; the guide and compiler
+  tests use the same strings. Extend the browser suite when changing runnable examples.
 - Align displayed runtime versions with the packages used by the playground.
 - Exercise compile/preview interaction when changing runtime dependencies.
 - Keep source, release, documentation, and reporting links current.
