@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import packageJson from '../../../package.json';
+
+const mateVersion = packageJson.dependencies['@getmate/mate'];
+const guides = [
+  {
+    title: 'Get Started',
+    href: '/docs/get-started',
+    step: '01 / First steps',
+    description: 'Install the CLI, create an application, and verify the development loop and production preview.',
+  },
+  {
+    title: 'Snippet composition',
+    href: '/docs/snippets',
+    step: '02 / Compose components',
+    description: 'Reuse parameterized template fragments, pass renderable props, and compose implicit children with a runnable example.',
+  },
+];
+---
+
+<BaseLayout title="Mate Documentation" description="Start building with Mate and learn snippet composition through practical guides and an interactive playground.">
+  <section>
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Docs</p>
+    <h1 class="mt-2 text-3xl font-extrabold md:text-5xl">Mate documentation.</h1>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">Start with your first application, then learn to compose reusable UI. These guides follow the Mate {mateVersion} runtime used by this website and its playground.</p>
+  </section>
+
+  <section aria-label="Documentation guides" class="mt-8 grid gap-4 md:grid-cols-2">
+    {guides.map(guide => (
+      <article class="glass min-w-0 rounded-2xl p-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{guide.step}</p>
+        <h2 class="mt-3 text-2xl font-bold">
+          <a href={guide.href} class="underline decoration-[var(--accent)] underline-offset-4 hover:decoration-[var(--text)]">
+            {guide.title}<span aria-hidden="true"> →</span>
+          </a>
+        </h2>
+        <p class="mt-4 text-sm leading-7 text-[var(--muted)]">{guide.description}</p>
+      </article>
+    ))}
+  </section>
+
+  <section class="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
+    <h2 class="text-xl font-bold">Try it as you learn</h2>
+    <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Edit Mate code, inspect the syntax tree, and interact with the compiled result directly in your browser.</p>
+    <a href="/playground" class="mt-4 inline-block rounded-xl bg-[var(--text)] px-5 py-3 text-sm font-semibold text-[var(--surface)] transition hover:opacity-90">Open Playground</a>
+  </section>
+</BaseLayout>

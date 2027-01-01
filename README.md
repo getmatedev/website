@@ -36,6 +36,14 @@ Release automation does not commit version or changelog updates to protected
 `main`. The committed [changelog](CHANGELOG.md) preserves the earlier release history.
 See [the release policy](CONTRIBUTING.md#release-policy) for verification steps.
 
+## Documentation navigation
+
+The header's **Docs** link is visible on desktop and mobile. It and the homepage's
+**Read the Docs** button open [the documentation index](https://getmate.dev/docs),
+which links to Get Started and Snippet composition. The Docs navigation remains
+active throughout `/docs/*`. Browser tests cover these paths at desktop, tablet
+and mobile widths.
+
 ## Runtime Compatibility
 
 The website package version is separate from the Mate runtime version used by the
