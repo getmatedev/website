@@ -5,8 +5,8 @@
     "": {
       "name": "website",
       "dependencies": {
-        "@getmate/mate": "0.13.0",
-        "@getmate/playground": "0.13.0",
+        "@getmate/mate": "0.15.0",
+        "@getmate/playground": "0.15.0",
         "astro": "^5.8.0",
         "motion": "^12.16.0",
       },
@@ -99,17 +99,17 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.27.7", "", { "os": "win32", "cpu": "x64" }, "sha512-56hiAJPhwQ1R4i+21FVF7V8kSD5zZTdHcVuRFMW0hn753vVfQN8xlx4uOPT4xoGH0Z/oVATuR82AiqSTDIpaHg=="],
 
-    "@getmate/compiler": ["@getmate/compiler@0.13.0", "", { "bin": { "matec": "dist/bin/matec.js" } }, "sha512-yG0jfvy1o8Bsb4zXpjGHCIbYeOhS3kvVfvxholK0FeGiDajDLoqCES+ou5rnWy4RVCexa/KfcL5v1VI2UlJ9KQ=="],
+    "@getmate/compiler": ["@getmate/compiler@0.15.0", "", { "bin": { "matec": "dist/bin/matec.js" } }, "sha512-fLilPmyttGF5G00pGDSRMRp6maCcXebMNz7bsW5xT+uL/crEbV7RLRg1RT1X6aLzp8u7NRCG4yrOZ384mGQdDw=="],
 
-    "@getmate/highlighter": ["@getmate/highlighter@0.13.0", "", { "dependencies": { "@getmate/tree-sitter-mate": "0.13.0", "kleur": "^4.1.5", "tree-sitter": "^0.22.4", "tree-sitter-highlight": "^1.0.1", "tree-sitter-html": "^0.23.2", "tree-sitter-javascript": "^0.23.1", "web-tree-sitter": "^0.25.3" } }, "sha512-EjHrfNK9Ip7jqWytJ3XZadEgo49fSTyoVnldSus/u8bwLKo0dR1B+7eC92Vve5WtniioedTgaFl65yW19T4fYQ=="],
+    "@getmate/highlighter": ["@getmate/highlighter@0.15.0", "", { "dependencies": { "@getmate/tree-sitter-mate": "0.15.0", "kleur": "^4.1.5", "tree-sitter": "^0.22.4", "tree-sitter-highlight": "^1.0.1", "tree-sitter-html": "^0.23.2", "tree-sitter-javascript": "^0.23.1", "web-tree-sitter": "^0.25.3" } }, "sha512-wwZtO3V91G6WYyXYLIpGm9Y9S6zhkCLD8p3fFu23qYlxG9K7Tn3XlFJpeJnaq367AVHB+wcrHbh4Zn5K15yU3w=="],
 
-    "@getmate/mate": ["@getmate/mate@0.13.0", "", { "dependencies": { "@getmate/compiler": "0.13.0", "@getmate/tree-sitter-mate": "0.13.0", "@getmate/vite-plugin": "0.13.0", "lit": "^3.3.1", "vite": "^8.0.12" }, "bin": { "mate": "bin/mate.js" } }, "sha512-EUoK9ieh3Brx4EosupKde2JF/tAxF7f2AZGIdkFtoIGjojFuyEWF/mkz7fPdQFQgjmfbi6NBQFMpMM/L/q+lCA=="],
+    "@getmate/mate": ["@getmate/mate@0.15.0", "", { "dependencies": { "@getmate/compiler": "0.15.0", "@getmate/tree-sitter-mate": "0.15.0", "@getmate/vite-plugin": "0.15.0", "lit": "^3.3.1", "vite": "^8.0.12" }, "bin": { "mate": "bin/mate.js" } }, "sha512-vIH620CzAXcIU48QqxC2V0OyFwl5AmNStkaas1mphtzBI4VebI3Qu24oae36KlrZEQjDr5mMSD8FgadZPfeqEg=="],
 
-    "@getmate/playground": ["@getmate/playground@0.13.0", "", { "dependencies": { "@getmate/highlighter": "0.13.0", "@getmate/mate": "0.13.0", "@getmate/tree-sitter-mate": "0.13.0", "clusterize.js": "^1.0.0", "lit": "^3.3.0", "monaco-editor": "^0.52.2", "monaco-languages": "^2.11.1", "web-tree-sitter": "^0.25.3" } }, "sha512-5SQqM9H7Bi7lKhCp80uW2B2Ebhpurk+8ammMbsjyiZVS1jadxxQpn7NptLfEMcRO9KQuBAOwNpObkwcTOxlLLg=="],
+    "@getmate/playground": ["@getmate/playground@0.15.0", "", { "dependencies": { "@getmate/highlighter": "0.15.0", "@getmate/mate": "0.15.0", "@getmate/tree-sitter-mate": "0.15.0", "clusterize.js": "^1.0.0", "lit": "^3.3.0", "monaco-editor": "^0.52.2", "monaco-languages": "^2.11.1", "web-tree-sitter": "^0.25.3" } }, "sha512-AdCyVRtWKSRYtAcrY4MzpDxjSNXteJ2rixWSiO2AECZmvgOL9s4gZtA1MxlCunsAIiF7uESUtXvb6ZmKcI49TQ=="],
 
-    "@getmate/tree-sitter-mate": ["@getmate/tree-sitter-mate@0.13.0", "", { "dependencies": { "tree-sitter-javascript": "^0.25.0", "web-tree-sitter": "^0.25.3" }, "bin": { "tree-sitter-mate": "dist/bin/tree-sitter-mate.js" } }, "sha512-OzaztQrZY8xvoNBitbbDKb+7hyv3t0DbahSnMengJnriniW5aHbwS1htCtTo50Fb5/zwCzrNVu3LIJtxzY/5YA=="],
+    "@getmate/tree-sitter-mate": ["@getmate/tree-sitter-mate@0.15.0", "", { "dependencies": { "tree-sitter-javascript": "^0.25.0", "web-tree-sitter": "^0.25.3" }, "bin": { "tree-sitter-mate": "dist/bin/tree-sitter-mate.js" } }, "sha512-dB7ov//vTPCw/GL9NwAB6ZJ4neRbB0eiRctIL2ZACfiGxWecC02YWcqYWpLXsslatjJz0SJ6yZOcGQuGkewocg=="],
 
-    "@getmate/vite-plugin": ["@getmate/vite-plugin@0.13.0", "", { "dependencies": { "@getmate/mate": "0.13.0" } }, "sha512-s6OFSQrdvHqgSpcrvdsDZ0L9XwYNu9PMGjZwYe1fCmMhJWI5H5ilM8/yx75tpIgereXoCw6gw3QdMN/hzLSEBA=="],
+    "@getmate/vite-plugin": ["@getmate/vite-plugin@0.15.0", "", { "dependencies": { "@getmate/mate": "0.15.0" } }, "sha512-bw9u8YKhpxFkHOlWpZp9E8pAU46APIbLOmDFZ6owQ2vE4/WyAlvjcBXTTlOwu5dMduq+DpP8X1qiWWPPm5AKKw=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

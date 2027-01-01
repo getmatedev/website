@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MotionInit from '../../components/MotionInit.astro';
+import { Matec } from '@getmate/mate';
+import { checkExample, fixedCheckExample } from '../../examples/check.mjs';
+import packageJson from '../../../package.json';
+
+const mateVersion = packageJson.dependencies['@getmate/mate'];
+const playgroundUrl = `/playground?${new URLSearchParams({ snippet: checkExample.source, view: 'manifest' })}`;
+const compiler = await Matec();
+const report = JSON.stringify(compiler.check(checkExample.source, checkExample.filename), null, 2);
+const codeClass = "mt-4 max-w-full overflow-x-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]";
+const apiExample = `import { Matec } from '@getmate/mate';
+import { readFile } from 'node:fs/promises';
+
+const file = 'src/check-counter.mate';
+const source = await readFile(file, 'utf8');
+const compiler = await Matec();
+const report = compiler.check(source, file);
+console.log(JSON.stringify(report, null, 2));`;
+---
+
+<BaseLayout title="Static Checks and Diagnostics | Mate" description="Check a Mate file without executing it. Read stable diagnostic codes, UTF-16 source ranges and JSON reports in the CLI, VSCode and Playground.">
+  <section class="motion-reveal">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Docs / Tooling</p>
+    <h1 class="mt-2 text-4xl font-extrabold">Find errors before running code.</h1>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">Check one Mate file without generating JavaScript or executing its source. The compiler returns a stable error code and the source range that editors and automation can act on.</p>
+    <p class="mt-3 text-sm font-semibold text-[var(--muted)]">Available in Mate {mateVersion}</p>
+    <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
+      <a href={playgroundUrl} class="rounded-xl bg-[var(--text)] px-5 py-3 text-[var(--surface)] transition hover:opacity-90">Try this diagnostic</a>
+      <a href="/docs/get-started" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-3 transition hover:border-[var(--accent)]">Set up a Mate project</a>
+    </div>
+  </section>
+
+  <nav aria-label="In this guide" class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
+    <a href="#check-a-file" class="underline underline-offset-4">CLI and exit codes</a>
+    <a href="#read-a-report" class="underline underline-offset-4">Read a JSON report</a>
+    <a href="#fix-the-source" class="underline underline-offset-4">Fix the source</a>
+    <a href="#editors-and-api" class="underline underline-offset-4">Editors and API</a>
+    <a href="#boundaries" class="underline underline-offset-4">What checking covers</a>
+  </nav>
+
+  <div class="mt-8 grid min-w-0 gap-6">
+    <section id="check-a-file" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Check one file from the CLI</h2>
+      <pre class={codeClass}><code>{`bun add -d --exact @getmate/mate@${mateVersion}
+bun pm trust @getmate/mate @getmate/compiler
+bunx mate src/check-counter.mate --check
+bunx mate src/check-counter.mate --check --json`}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Save the example below as <code>{checkExample.filename}</code>. The invalid example intentionally exits with code 1. Checking never writes a generated file or replaces an existing output. The native equivalent is <code>matec src/check-counter.mate --check --json</code>.</p>
+      <div class="mt-4 max-w-full overflow-x-auto">
+        <table class="w-full text-left text-sm leading-7">
+          <caption class="sr-only">Checker exit codes and output</caption>
+          <thead><tr><th class="p-2">Exit</th><th class="p-2">Meaning</th><th class="p-2">Output</th></tr></thead>
+          <tbody>
+            <tr><td class="p-2">0</td><td class="p-2">Existing checks passed</td><td class="p-2">Human success or JSON report on stdout</td></tr>
+            <tr><td class="p-2">1</td><td class="p-2">Invalid source</td><td class="p-2">Human diagnostic on stderr; JSON report on stdout in JSON mode</td></tr>
+            <tr><td class="p-2">2</td><td class="p-2">Read/UTF-8 failure or invalid CLI usage</td><td class="p-2">Read failures produce a JSON report in JSON mode; usage errors produce stderr, without a report</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">JSON mode emits one report and no informational logs, with empty stderr for reported source/read failures. <code>--json</code> requires <code>--check</code>; checking cannot be combined with <code>--manifest</code> or <code>--output</code>.</p>
+    </section>
+
+    <section id="read-a-report" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Match the code, then use the range</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Props are readonly. This component tries to change its <code>value</code> input directly. The emoji before that expression makes the difference between byte offsets and editor coordinates visible.</p>
+      <div id="check-example" class="mt-5 min-w-0">
+        <h3 class="font-['IBM_Plex_Mono'] text-sm font-semibold">{checkExample.filename}</h3>
+        <pre class={codeClass}><code>{checkExample.source}</code></pre>
+      </div>
+      <pre id="check-report" class={codeClass}><code>{report}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">This complete schema-1 report is generated by the installed compiler during the website build. Match <code>MATE_PROP_READONLY</code>, rather than parsing the human message. <code>source.file</code> is caller-supplied metadata; the API does not open it.</p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[var(--muted)]">
+        <li>JSON positions are zero-based UTF-16 code units, with an exclusive end. Here line 1, characters 33–38 selects <code>value</code>.</li>
+        <li>The Playground displays the same start as line 2, column 34. VSCode uses the JSON coordinate base directly.</li>
+        <li>A missing token may have an empty range. Operational diagnostics such as <code>MATE_IO_READ</code> have <code>range: null</code>; they do not identify a source token.</li>
+        <li>All current check diagnostics have severity <code>error</code>. A successful result has <code>ok: true</code> and an empty diagnostics array.</li>
+      </ul>
+    </section>
+
+    <section id="fix-the-source" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Request an update from the owner</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Keep the input readonly and call a parent-provided callback. The parent owns the value; the default callback below does nothing until a parent supplies one. If the value belongs only to this component, declare ordinary local state instead.</p>
+      <div id="check-fix" class="min-w-0"><pre class={codeClass}><code>{fixedCheckExample.source}</code></pre></div>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Replace the invalid example in the Playground with this source. Diagnostics clear immediately, then valid metadata becomes available. Choose Focus to run a preview.</p>
+    </section>
+
+    <section id="editors-and-api" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Use the same diagnostics in your tools</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">In every Playground view, a located diagnostic is a button: click it or press Enter to select, reveal and focus its exact source span. Pending edits discard old markers. A diagnostic without a location is readable without a jump action.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">The <a class="font-semibold underline underline-offset-4" href={`https://github.com/getmatedev/mate/blob/v${mateVersion}/packages/vscode-mate/README.md`}>Mate VSCode extension</a> bundles its analyzer/checker in a repository-built VSIX and supports VSCode 1.82+. Problems entries show compiler codes and full ranges; completions and navigation still work with incomplete source. Imported-component warnings remain separate. A locationless Problems entry is anchored at the document start and labeled “no source location”.</p>
+      <pre class={codeClass}><code>{apiExample}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Create the runtime once, then check editor text synchronously. The optional filename is metadata. Invalid source returns a report; wrong JavaScript argument types throw <code>TypeError</code>. Unlike <code>compile()</code> and <code>manifest()</code>, validation failures are not thrown as <code>SyntaxError</code>.</p>
+    </section>
+
+    <section id="boundaries" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Understand what passed</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Checking reuses existing syntax, component-model and shadow rules. It reports the first failure in that order, not every possible issue. It never executes source, follows imports, checks JavaScript types, performs a project-wide analysis or fixes code automatically.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">A successful check does not prove runtime behavior or cross-file compatibility. Unknown requiredness and emitted-event contracts remain unknown; informational <a class="font-semibold underline underline-offset-4" href="/docs/manifest">manifest metadata</a> is not a check error.</p>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">See the <a class="font-semibold underline underline-offset-4" href={`https://github.com/getmatedev/mate/blob/v${mateVersion}/vault/docs/tooling/static-check.md`}>schema and stable code catalog</a> and <a class="font-semibold underline underline-offset-4" href={`https://github.com/getmatedev/mate/releases/tag/v${mateVersion}`}>Mate {mateVersion} release notes</a>.</p>
+    </section>
+  </div>
+  <MotionInit />
+</BaseLayout>
