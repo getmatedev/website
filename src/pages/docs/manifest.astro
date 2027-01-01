@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MotionInit from '../../components/MotionInit.astro';
+import { Matec } from '@getmate/mate';
+import { manifestExample, inferredExample, manifestExcerpt } from '../../examples/manifest.mjs';
+import packageJson from '../../../package.json';
+
+const mateVersion = packageJson.dependencies['@getmate/mate'];
+const playgroundUrl = `/playground?${new URLSearchParams({ snippet: manifestExample.source, view: 'manifest' })}`;
+const compiler = await Matec();
+const metadata = compiler.manifest(manifestExample.source, 'manifest-card', manifestExample.filename);
+const excerpt = JSON.stringify(manifestExcerpt(metadata), null, 2);
+const codeClass = "mt-4 max-w-full overflow-x-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]";
+const apiExample = `import { Matec } from '@getmate/mate';
+import { readFile } from 'node:fs/promises';
+
+const source = await readFile('src/manifest-card.mate', 'utf8');
+const compiler = await Matec();
+const metadata = compiler.manifest(source, 'manifest-card', 'src/manifest-card.mate');
+console.log(metadata.publicApi.props);`;
+---
+
+<BaseLayout title="Component Manifests | Mate" description="Inspect compiler-owned component contracts, public props, private state and explicit unknowns without executing component code.">
+  <section class="motion-reveal">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Docs / Tooling</p>
+    <h1 class="mt-2 text-4xl font-extrabold">Inspect component contracts.</h1>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">A manifest describes what the compiler knows about one Mate component: its public inputs, private state, local snippets and template facts. It also tells you what remains unknown.</p>
+    <p class="mt-3 text-sm font-semibold text-[var(--muted)]">Available in Mate {mateVersion}</p>
+    <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
+      <a href={playgroundUrl} class="rounded-xl bg-[var(--text)] px-5 py-3 text-[var(--surface)] transition hover:opacity-90">Inspect this component</a>
+      <a href="/docs/get-started" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-3 transition hover:border-[var(--accent)]">Set up a Mate project</a>
+    </div>
+  </section>
+
+  <nav aria-label="In this guide" class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
+    <a href="#public-and-private" class="underline underline-offset-4">Public and private facts</a>
+    <a href="#hints-and-unknowns" class="underline underline-offset-4">Hints and unknowns</a>
+    <a href="#cli-and-api" class="underline underline-offset-4">CLI and API</a>
+    <a href="#editing" class="underline underline-offset-4">Editing and errors</a>
+  </nav>
+
+  <div class="mt-8 grid min-w-0 gap-6">
+    <section id="public-and-private" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Separate the public contract from implementation</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">In this component, <code>label</code>, <code>count</code>, <code>heading</code> and <code>children</code> are declared public props. The reactive <code>clicks</code> variable is private state, and <code>fallback</code> is a local snippet.</p>
+      <div id="manifest-example" class="mt-5 min-w-0">
+        <h3 class="font-['IBM_Plex_Mono'] text-sm font-semibold">{manifestExample.filename}</h3>
+        <pre class={codeClass}><code>{manifestExample.source}</code></pre>
+      </div>
+      <p class="mt-4 max-w-3xl text-sm leading-7 text-[var(--muted)]">Open the example in Manifest view, change the default count and inspect the updated metadata. Copy JSON exports the complete schema-1 result. The excerpt below is generated with the same installed compiler during the website build.</p>
+      <details class="mt-4 min-w-0">
+        <summary class="cursor-pointer text-sm font-semibold">View the compiler-generated excerpt</summary>
+        <pre id="manifest-excerpt" class={codeClass}><code>{excerpt}</code></pre>
+      </details>
+    </section>
+
+    <section id="hints-and-unknowns" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Read hints as evidence, not guarantees</h2>
+      <ul class="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-[var(--muted)]">
+        <li>Props are read-only, property-only inputs. Private state and local snippets are not automatically public API.</li>
+        <li>A default is preserved as source text. A literal such as <code>2</code> has an inferred number hint; that is not an enforced input type.</li>
+        <li><code>required: null</code> means unknown, even when there is no default. It does not mean optional or required.</li>
+        <li>Renderable usage can be inferred from a local render call or snippet default. An input forwarded elsewhere can remain unknown.</li>
+        <li>Handled DOM events are template facts. <code>publicApi.emittedEvents</code> remains unknown because Mate does not declare emitted-event contracts.</li>
+        <li>Static dependencies are listed without following imports. The manifest does not execute source functions, getters or defaults.</li>
+        <li>Metadata describes the source contract and initializers, not the live values of a running component.</li>
+      </ul>
+      <div id="inferred-example" class="mt-5 min-w-0">
+        <h3 class="font-['IBM_Plex_Mono'] text-sm font-semibold">{inferredExample.filename}</h3>
+        <pre class={codeClass}><code>{inferredExample.source}</code></pre>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Here the default stays <code>readLabel()</code>, with an unknown type hint. The compiler does not call the function to discover its result.</p>
+    </section>
+
+    <section id="cli-and-api" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Use the same contract from your tools</h2>
+      <pre class={codeClass}><code>{`bun add -d --exact @getmate/mate@${mateVersion}
+bunx mate manifest src/manifest-card.mate
+bunx mate manifest src/manifest-card.mate --output manifest-card.json`}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">The CLI prints only JSON by default. With an output path it writes that file; invalid source exits before replacing an existing output. The native equivalent is <code>matec src/manifest-card.mate --manifest</code>.</p>
+      <pre class={codeClass}><code>{apiExample}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">This Node example loads a source string from disk; browser callers can pass the text from an editor. The JS/WASM API returns the same schema and throws <code>SyntaxError</code> for invalid source. Ranges are zero-based UTF-16 positions with exclusive ends. The CLI derives the component name from the file stem; the Playground uses the stable name <code>custom-component</code>.</p>
+    </section>
+
+    <section id="editing" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Keep inspection current while editing</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Each edit invalidates the previous manifest immediately. Invalid source clears the facts and JSON, disables Copy JSON and displays a diagnostic. Fix the code to recover; initially invalid examples remain editable.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Manifest view does not mount a live preview. Focus, Debug and Codegen execute the generated component; switching away does not undo earlier side effects. This guide opens directly in Manifest so you can inspect before choosing to run a preview.</p>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">For schema details and boundaries, read the <a class="font-semibold underline underline-offset-4" href={`https://github.com/getmatedev/mate/blob/v${mateVersion}/vault/docs/language/component-manifest.md`}>manifest contract</a> and the <a class="font-semibold underline underline-offset-4" href={`https://github.com/getmatedev/mate/releases/tag/v${mateVersion}`}>Mate {mateVersion} release notes</a>.</p>
+    </section>
+  </div>
+  <MotionInit />
+</BaseLayout>

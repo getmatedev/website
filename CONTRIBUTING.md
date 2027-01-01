@@ -68,6 +68,9 @@ on the site, which comes from the pinned runtime dependencies.
 - Verify Mate examples against the language sources and fixtures in the Mate repository.
 - Keep snippet-guide sources in `src/examples/snippets.mjs`; the guide and compiler
   tests use the same strings. Extend the browser suite when changing runnable examples.
+- Keep manifest-guide sources in `src/examples/manifest.mjs`; the built excerpt and
+  tests use the real public compiler. Verify invalid-source recovery and mobile
+  inspection through `/playground?view=manifest` when changing that guide.
 - Align displayed runtime versions with the packages used by the playground.
 - Exercise compile/preview interaction when changing runtime dependencies.
 - Keep source, release, documentation, and reporting links current.
