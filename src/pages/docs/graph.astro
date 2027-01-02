@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MotionInit from '../../components/MotionInit.astro';
+import { Matec } from '@getmate/mate';
+import { graphExample, invalidGraphExample } from '../../examples/graph.mjs';
+import packageJson from '../../../package.json';
+
+const mateVersion = packageJson.dependencies['@getmate/mate'];
+const compiler = await Matec();
+const report = compiler.graph(graphExample.source, graphExample.filename);
+if (!report.ok) throw new Error('The documented graph example must pass source checking');
+const invalidReport = compiler.graph(invalidGraphExample.source, invalidGraphExample.filename);
+const nodes = new Map(report.graph.nodes.map(node => [node.id, node]));
+const connections = report.graph.edges.map(edge => ({
+  kind: edge.kind, from: nodes.get(edge.from), to: nodes.get(edge.to),
+}));
+const codeClass = "mt-4 max-w-full overflow-x-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]";
+const apiExample = `import { Matec } from '@getmate/mate';
+import { readFile } from 'node:fs/promises';
+
+const file = '${graphExample.filename}';
+const source = await readFile(file, 'utf8');
+const compiler = await Matec();
+const report = compiler.graph(source, file);
+console.log(JSON.stringify(report, null, 2));`;
+---
+
+<BaseLayout title="Component Graphs | Mate" description="Inspect known Mate bindings, render targets and component imports with read-only graph JSON, UTF-16 ranges and snapshot-scoped identities.">
+  <section class="motion-reveal">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Docs / Tooling</p>
+    <h1 class="mt-2 text-4xl font-extrabold">Follow bindings through your component.</h1>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">A ComponentGraph connects the declarations and uses that the compiler can resolve in one Mate source file. Inspect render targets, references and imported component uses without executing the component.</p>
+    <p class="mt-3 text-sm font-semibold text-[var(--muted)]">Available in Mate {mateVersion}</p>
+  </section>
+
+  <nav aria-label="In this guide" class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
+    <a href="#graph-cli" class="underline underline-offset-4">CLI and API</a>
+    <a href="#graph-bindings" class="underline underline-offset-4">Read the relationships</a>
+    <a href="#graph-identity" class="underline underline-offset-4">Snapshot identity</a>
+    <a href="#graph-errors" class="underline underline-offset-4">Invalid source</a>
+    <a href="#graph-boundaries" class="underline underline-offset-4">Coverage and unknowns</a>
+  </nav>
+
+  <div class="mt-8 grid min-w-0 gap-6">
+    <section id="graph-cli" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Inspect one source file.</h2>
+      <pre class={codeClass}><code>{`bun add -d --exact @getmate/mate@${mateVersion}
+bun pm trust @getmate/mate @getmate/compiler
+bunx mate ${graphExample.filename} --graph --json`}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Save the shared example below at the displayed path. Graph mode always prints one JSON report, so <code>--json</code> is optional. The native equivalent is <code>matec src/graph-card.mate --graph</code>. Source and generated files are left untouched.</p>
+      <pre class={codeClass}><code>{apiExample}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Create the runtime once and pass an editor's source string synchronously. Node and browser callers use the same API; the optional filename is metadata, not a file to open. Wrong argument types throw <code>TypeError</code>; invalid source returns a report and the instance remains usable.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">The operation accepts one file and cannot combine with <code>--check</code>, <code>--manifest</code>, <code>--output</code> or project <code>--exclude</code>. For directory validation, use the <a href="/docs/check#project-check" class="font-semibold underline underline-offset-4">project checker</a>.</p>
+    </section>
+
+    <section id="graph-bindings" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Read edges from use to declaration.</h2>
+      <div id="graph-source" class="mt-5 min-w-0">
+        <h3 class="break-all font-['IBM_Plex_Mono'] text-sm font-semibold">{graphExample.filename}</h3>
+        <pre class={codeClass}><code>{graphExample.source}</code></pre>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">The compiler reads the static <code>Card</code> import without opening <code>card.mate</code>. The snippet has its own readonly <code>value</code> parameter and captures <code>label</code>. A render call targets <code>row</code>; the optional call targets the <code>children</code> prop.</p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[var(--muted)]">
+        <li><code>references</code>: a resolved source reference points to its declaration.</li>
+        <li><code>renderTarget</code>: a render site points to a known local binding. A prop target has an unknown runtime callee.</li>
+        <li><code>componentImport</code>: an imported component tag points to its local import binding.</li>
+      </ul>
+      <div class="mt-4 max-w-full overflow-x-auto">
+        <table id="graph-links" class="w-full text-left text-sm leading-7">
+          <caption class="mb-2 text-left font-semibold">Connections generated from this source</caption>
+          <thead><tr><th class="p-2">Edge</th><th class="p-2">Use</th><th class="p-2">Declaration</th></tr></thead>
+          <tbody>{connections.map(edge => (
+            <tr><td class="p-2"><code>{edge.kind}</code></td><td class="p-2">{edge.from.kind}: {edge.from.name}</td><td class="p-2">{edge.to.declarationKind}: {edge.to.name}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <details class="mt-5 min-w-0">
+        <summary class="cursor-pointer text-sm font-semibold">View the complete graph JSON</summary>
+        <pre id="graph-report" class={codeClass}><code>{JSON.stringify(report, null, 2)}</code></pre>
+      </details>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">The table and schema-1 JSON come from the installed compiler during the website build and are tested against its native CLI. Nodes describe declarations, references, render calls and component uses. Every edge uses IDs from that graph. Ranges and scopes are zero-based UTF-16 with exclusive ends.</p>
+    </section>
+
+    <section id="graph-identity" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Keep node IDs with their snapshot.</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]"><code>source.hash</code> fingerprints the exact UTF-8 source, including whitespace and line endings. <code>graph.hash</code> binds the ordered facts to that source. Both use <code>sha256:</code>-prefixed fingerprints.</p>
+      <dl class="mt-4 space-y-4 text-sm">
+        <div><dt class="font-semibold">Source fingerprint</dt><dd class="mt-1 break-all font-['IBM_Plex_Mono'] text-xs leading-6">{report.source.hash}</dd></div>
+        <div><dt class="font-semibold">Graph fingerprint</dt><dd class="mt-1 break-all font-['IBM_Plex_Mono'] text-xs leading-6">{report.graph.hash}</dd></div>
+      </dl>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Node IDs are opaque and meaningful only with the chosen file and snapshot. Retain both fingerprints with an ID and inspect again after source or compiler changes. IDs are not promised to persist across edits or releases. Filename metadata does not affect either hash; identical source in two files still needs its file context.</p>
+    </section>
+
+    <section id="graph-errors" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Check the result before following edges.</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Graph inspection runs the existing source checks first. This readonly-prop write fails, so the report has <code>ok: false</code>, <code>graph: null</code> and the exact checker diagnostics. No partially validated graph is returned.</p>
+      <pre class={codeClass}><code>{invalidGraphExample.source}</code></pre>
+      <pre id="graph-invalid-report" class={codeClass}><code>{JSON.stringify(invalidReport, null, 2)}</code></pre>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[var(--muted)]">
+        <li>Exit 0: checks passed and a graph is available. A valid component with no binding facts may have empty nodes and edges.</li>
+        <li>Exit 1: invalid source. The source hash remains available, including for embedded NUL diagnosed by the checker.</li>
+        <li>Exit 2: input/read/usage failure. An unreadable or non-UTF-8 file produces <code>MATE_IO_READ</code>, a null range, null source hash and null graph.</li>
+      </ul>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Reported failures are JSON on stdout with empty stderr. Invalid CLI usage produces stderr without JSON. Use the <a href="/docs/check" class="font-semibold underline underline-offset-4">check guide</a> for diagnostic codes and editor coordinates.</p>
+    </section>
+
+    <section id="graph-boundaries" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Treat missing relationships as unknown.</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">This graph covers compiler-known local bindings. Optional calls do not prove execution, and render targets supplied through props or parameters do not identify a concrete runtime callee. A generic variable declaration does not establish a type or reactivity classification.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Global or unresolved names, callback-local declarations, side-effect-only imports, complete DOM/data-flow/effect analysis and cross-file resolution are outside this projection. Inspection does not execute source or imports and performs no edits or automatic repair. Use <code>analyze()</code> for tolerant facts from incomplete editor text.</p>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Read the <a href={`https://github.com/getmatedev/mate/blob/v${mateVersion}/vault/docs/tooling/component-graph.md`} class="font-semibold underline underline-offset-4">complete graph schema and identity contract</a>, or inspect <a href="/docs/manifest" class="font-semibold underline underline-offset-4">public component manifests</a>.</p>
+    </section>
+  </div>
+  <MotionInit />
+</BaseLayout>
