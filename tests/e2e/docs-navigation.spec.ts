@@ -45,6 +45,12 @@ for (const [name, viewport] of [
     await expect(page.getByRole('heading', { name: 'Follow bindings through your component.' })).toBeVisible();
     await expect(docs).toHaveAttribute('aria-current', 'page');
 
+    await docs.click();
+    await page.getByRole('main').getByRole('link', { name: 'Compiler-bundled skills', exact: true }).click();
+    await expect(page).toHaveURL(/\/docs\/skills\/?$/);
+    await expect(page.getByRole('heading', { name: 'Use the rules your compiler ships.' })).toBeVisible();
+    await expect(docs).toHaveAttribute('aria-current', 'page');
+
     await page.goto('/');
     await page.getByRole('main').getByRole('link', { name: 'Read the Docs', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Mate documentation.', exact: true })).toBeVisible();
