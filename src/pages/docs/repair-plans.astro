@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MotionInit from '../../components/MotionInit.astro';
+import { Matec } from '@getmate/mate';
+import { repairExamples, unsupportedRepairExample } from '../../examples/repair-plans.mjs';
+import packageJson from '../../../package.json';
+
+const mateVersion = packageJson.dependencies['@getmate/mate'];
+const compiler = await Matec();
+const examples = repairExamples.map(example => ({ ...example,
+  report: compiler.repairPlan(example.source, example.filename),
+  corrected: compiler.repairPlan(example.fixedSource, example.filename),
+}));
+if (examples.some(example => example.report.status !== 'requiresDecision' || !example.corrected.ok)) {
+  throw new Error('Documented repair decisions and explicit example corrections must match the compiler');
+}
+const unsupported = compiler.repairPlan(unsupportedRepairExample.source, unsupportedRepairExample.filename);
+const codeClass = "mt-4 max-w-full overflow-x-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]";
+const apiExample = `import { Matec } from '@getmate/mate';
+import { readFile } from 'node:fs/promises';
+
+const file = 'src/check-counter.mate';
+const source = await readFile(file, 'utf8');
+const compiler = await Matec();
+const report = compiler.repairPlan(source, file);
+console.log(JSON.stringify(report, null, 2));`;
+---
+
+<BaseLayout title="Read-only Repair Plans | Mate" description="Review compiler-owned repair alternatives for readonly props, snippet arity and shadow modes, with exact diagnostics and explicit decisions.">
+  <section class="motion-reveal">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Docs / Tooling</p>
+    <h1 class="mt-2 text-4xl font-extrabold">Review a repair before changing source.</h1>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">A repair plan explains alternatives for the first supported source diagnostic. It combines the compiler's exact facts with decisions about ownership, arguments or encapsulation that need application context.</p>
+    <p class="mt-3 text-sm font-semibold text-[var(--muted)]">Available in Mate {mateVersion}</p>
+  </section>
+
+  <nav aria-label="In this guide" class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
+    <a href="#repair-cli" class="underline underline-offset-4">CLI and API</a>
+    <a href="#repair-decisions" class="underline underline-offset-4">Read the decisions</a>
+    <a href="#repair-statuses" class="underline underline-offset-4">Statuses and exits</a>
+    <a href="#repair-identity" class="underline underline-offset-4">Source identity</a>
+  </nav>
+
+  <div class="mt-8 grid min-w-0 gap-6">
+    <section id="repair-cli" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Inspect one file's first diagnostic.</h2>
+      <pre class={codeClass}><code>{`bun add -d --exact @getmate/mate@${mateVersion}
+bun pm trust @getmate/mate @getmate/compiler
+bunx mate src/check-counter.mate --repair-plan --json
+bunx mate --skill diagnostics`}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Plan mode always prints one JSON report, so <code>--json</code> is optional. It accepts one file and leaves source and generated output untouched. The native equivalent is <code>matec src/check-counter.mate --repair-plan</code>.</p>
+      <pre class={codeClass}><code>{apiExample}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">The same synchronous API works with editor text in Node and the browser after runtime initialization. The optional filename is metadata. Wrong argument types throw <code>TypeError</code>; source and input failures return reports, and the runtime recovers afterward.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Planning is read-only. It does not execute source, imports, defaults or config. The flag cannot combine with check, graph, manifest, output, exclusions or global guidance operations. Use separate commands when inspecting the same source in multiple ways.</p>
+    </section>
+
+    <div id="repair-decisions" class="grid min-w-0 scroll-mt-28 gap-6">
+      {examples.map(example => (
+        <section class="glass min-w-0 rounded-2xl p-5 md:p-8">
+          <h2 class="text-2xl font-bold">{example.title}</h2>
+          <p class="mt-3 break-all font-['IBM_Plex_Mono'] text-sm font-semibold">{example.code}</p>
+          <div id={`repair-source-${example.id}`} class="min-w-0">
+            <h3 class="mt-4 break-all text-sm font-semibold">{example.filename}</h3>
+            <pre class={codeClass}><code>{example.source}</code></pre>
+          </div>
+          <p class="mt-4 text-sm leading-7 text-[var(--muted)]">{example.report.plans[0].summary} The source still has <code>ok: false</code> and <code>status: requiresDecision</code>.</p>
+          <div id={`repair-alternatives-${example.id}`} class="mt-4 grid min-w-0 gap-4">
+            {example.report.plans[0].alternatives.map(alternative => (
+              <article data-alternative-id={alternative.id} class="min-w-0 rounded-xl border border-[var(--line)] p-4">
+                <h3 class="font-semibold">{alternative.label}</h3>
+                <p class="mt-2 text-sm leading-7 text-[var(--muted)]">{alternative.explanation}</p>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-7 text-[var(--muted)]">
+                  {alternative.decisions.map(decision => <li>{decision}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <details class="mt-5 min-w-0">
+            <summary class="cursor-pointer text-sm font-semibold">View {example.id} JSON report</summary>
+            <pre id={`repair-report-${example.id}`} class={codeClass}><code>{JSON.stringify(example.report, null, 2)}</code></pre>
+          </details>
+          <h3 class="mt-6 text-lg font-semibold">One explicit example choice</h3>
+          <p class="mt-3 text-sm leading-7 text-[var(--muted)]">{example.choice}</p>
+          <div id={`repair-choice-${example.id}`} class="min-w-0"><pre class={codeClass}><code>{example.fixedSource}</code></pre></div>
+          <p class="mt-4 text-sm leading-7 text-[var(--muted)]">This separately authored example passes checking and compilation. Planning it again returns <code>ok: true</code>, <code>status: notNeeded</code> and no plans. The compiler did not apply the change.</p>
+        </section>
+      ))}
+    </div>
+
+    <section id="repair-statuses" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Keep plan availability separate from validity.</h2>
+      <div class="mt-4 max-w-full overflow-x-auto">
+        <table class="w-full text-left text-sm leading-7">
+          <caption class="sr-only">Repair plan statuses and exit codes</caption>
+          <thead><tr><th class="p-2">Status</th><th class="p-2">Meaning</th><th class="p-2">Exit</th></tr></thead>
+          <tbody>
+            <tr><td class="p-2"><code>notNeeded</code></td><td class="p-2">Existing source checks passed; no plans</td><td class="p-2">0</td></tr>
+            <tr><td class="p-2"><code>requiresDecision</code></td><td class="p-2">Source error with a supported decision plan</td><td class="p-2">1</td></tr>
+            <tr><td class="p-2"><code>unsupported</code></td><td class="p-2">Source error without a v1 plan</td><td class="p-2">1</td></tr>
+            <tr><td class="p-2"><code>unavailable</code></td><td class="p-2">Input, request or file-read failure</td><td class="p-2">2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Every source diagnostic remains exactly the checker's code, message and range. The first error follows existing validator order. Correct it and inspect again; the operation is not an exhaustive lint or repair list.</p>
+      <pre id="repair-unsupported-report" class={codeClass}><code>{JSON.stringify(unsupported, null, 2)}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">This unknown render binding retains its diagnostic and has no invented plan. Operational errors such as <code>MATE_IO_READ</code> have no source range; no decoded source means a null source hash. Reported failures are JSON on stdout with empty stderr. Invalid CLI usage exits 2 on stderr without JSON.</p>
+    </section>
+
+    <section id="repair-identity" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Use decisions with the source you inspected.</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]"><code>source.hash</code> fingerprints exact UTF-8 text, including whitespace and line endings. Filename metadata does not affect it. Plan ranges use zero-based UTF-16 coordinates with exclusive ends; retain the hash and range with the plan and inspect again after edits.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Rule IDs identify decision families, not persistent graph nodes. Invalid source has no validated graph, so plans use typed facts from validator error sites. They do not infer actions by parsing human messages.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Alternatives require decisions about your application. They contain no executable patches or guessed argument values. Existing validation boundaries still apply, including unknown dynamic/spread arity and cross-file contracts.</p>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">Continue with the <a href="/docs/check" class="font-semibold underline underline-offset-4">check guide</a>, <a href="/docs/skills" class="font-semibold underline underline-offset-4">installed-version guidance</a> or <a href={`https://github.com/getmatedev/mate/blob/v${mateVersion}/vault/docs/tooling/repair-plans.md`} class="font-semibold underline underline-offset-4">complete repair-plan contract</a>.</p>
+    </section>
+  </div>
+  <MotionInit />
+</BaseLayout>
