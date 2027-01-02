@@ -20,14 +20,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test:examples": "node --test tests/examples.test.mjs",
+    "test:examples": "node --test tests/*.test.mjs",
     "test:e2e": "playwright test",
     "release": "semantic-release",
     "release:dry-run": "semantic-release --dry-run --no-ci"
   },
   "dependencies": {
-    "@getmate/mate": "0.15.0",
-    "@getmate/playground": "0.15.0",
+    "@getmate/mate": "0.16.0-beta.1",
+    "@getmate/playground": "0.16.0-beta.1",
     "astro": "^5.8.0",
     "motion": "^12.16.0"
   },
