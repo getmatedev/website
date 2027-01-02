@@ -2,13 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MotionInit from '../../components/MotionInit.astro';
 import { Matec } from '@getmate/mate';
-import { checkExample, fixedCheckExample } from '../../examples/check.mjs';
+import { checkExample, fixedCheckExample, projectCheckExample, projectCheckReport } from '../../examples/check.mjs';
 import packageJson from '../../../package.json';
 
 const mateVersion = packageJson.dependencies['@getmate/mate'];
 const playgroundUrl = `/playground?${new URLSearchParams({ snippet: checkExample.source, view: 'manifest' })}`;
 const compiler = await Matec();
 const report = JSON.stringify(compiler.check(checkExample.source, checkExample.filename), null, 2);
+const projectReport = JSON.stringify(projectCheckReport(compiler), null, 2);
+const projectFiles = [...projectCheckExample.files, ...projectCheckExample.ignoredFiles];
 const codeClass = "mt-4 max-w-full overflow-x-auto rounded-xl bg-[#071425] p-4 font-['IBM_Plex_Mono'] text-xs leading-6 text-[#c8ecff]";
 const apiExample = `import { Matec } from '@getmate/mate';
 import { readFile } from 'node:fs/promises';
@@ -20,11 +22,11 @@ const report = compiler.check(source, file);
 console.log(JSON.stringify(report, null, 2));`;
 ---
 
-<BaseLayout title="Static Checks and Diagnostics | Mate" description="Check a Mate file without executing it. Read stable diagnostic codes, UTF-16 source ranges and JSON reports in the CLI, VSCode and Playground.">
+<BaseLayout title="Static Checks and Diagnostics | Mate" description="Check Mate files or directories without executing source. Read stable diagnostic codes, UTF-16 ranges and project JSON reports for editors and CI.">
   <section class="motion-reveal">
     <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Docs / Tooling</p>
     <h1 class="mt-2 text-4xl font-extrabold">Find errors before running code.</h1>
-    <p class="mt-4 max-w-3xl text-[var(--muted)]">Check one Mate file without generating JavaScript or executing its source. The compiler returns a stable error code and the source range that editors and automation can act on.</p>
+    <p class="mt-4 max-w-3xl text-[var(--muted)]">Check one Mate file or collect independent checks across a directory without generating JavaScript or executing source. The compiler returns stable error codes and source ranges that editors and CI can act on.</p>
     <p class="mt-3 text-sm font-semibold text-[var(--muted)]">Available in Mate {mateVersion}</p>
     <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
       <a href={playgroundUrl} class="rounded-xl bg-[var(--text)] px-5 py-3 text-[var(--surface)] transition hover:opacity-90">Try this diagnostic</a>
@@ -34,6 +36,7 @@ console.log(JSON.stringify(report, null, 2));`;
 
   <nav aria-label="In this guide" class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
     <a href="#check-a-file" class="underline underline-offset-4">CLI and exit codes</a>
+    <a href="#project-check" class="underline underline-offset-4">Check a directory</a>
     <a href="#read-a-report" class="underline underline-offset-4">Read a JSON report</a>
     <a href="#fix-the-source" class="underline underline-offset-4">Fix the source</a>
     <a href="#editors-and-api" class="underline underline-offset-4">Editors and API</a>
@@ -55,11 +58,53 @@ bunx mate src/check-counter.mate --check --json`}</code></pre>
           <tbody>
             <tr><td class="p-2">0</td><td class="p-2">Existing checks passed</td><td class="p-2">Human success or JSON report on stdout</td></tr>
             <tr><td class="p-2">1</td><td class="p-2">Invalid source</td><td class="p-2">Human diagnostic on stderr; JSON report on stdout in JSON mode</td></tr>
-            <tr><td class="p-2">2</td><td class="p-2">Read/UTF-8 failure or invalid CLI usage</td><td class="p-2">Read failures produce a JSON report in JSON mode; usage errors produce stderr, without a report</td></tr>
+            <tr><td class="p-2">2</td><td class="p-2">Read/UTF-8, discovery or exclusion failure; empty project or invalid usage</td><td class="p-2">Reported failures produce JSON in JSON mode; usage errors produce stderr, without a report</td></tr>
           </tbody>
         </table>
       </div>
       <p class="mt-4 text-sm leading-7 text-[var(--muted)]">JSON mode emits one report and no informational logs, with empty stderr for reported source/read failures. <code>--json</code> requires <code>--check</code>; checking cannot be combined with <code>--manifest</code> or <code>--output</code>.</p>
+    </section>
+
+    <section id="project-check" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
+      <h2 class="text-2xl font-bold">Check a directory for CI</h2>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Pass an existing directory to discover regular <code>.mate</code> files recursively. The compiler checks every selected file independently and continues after individual failures.</p>
+      <pre class={codeClass}><code>{`bunx mate . --check
+bunx mate . --check --json --exclude fixtures
+bunx mate src --check --json`}</code></pre>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">For the example tree below, <code>--exclude fixtures</code> skips the intentionally incomplete fixture. The application file passes and the readonly-input example fails, so the aggregate exits 1.</p>
+      <pre id="project-check-tree" class={codeClass}><code>{projectFiles.map(file => file.filename).join('\n')}</code></pre>
+      <details class="mt-4 min-w-0">
+        <summary class="cursor-pointer text-sm font-semibold">View the three example files</summary>
+        {projectFiles.map(file => (
+          <div class="mt-4 min-w-0">
+            <h3 class="font-['IBM_Plex_Mono'] text-sm font-semibold">{file.filename}</h3>
+            <pre class={codeClass}><code>{file.source}</code></pre>
+          </div>
+        ))}
+      </details>
+      <details class="mt-4 min-w-0">
+        <summary class="cursor-pointer text-sm font-semibold">View the project JSON report</summary>
+        <pre id="project-check-report" class={codeClass}><code>{projectReport}</code></pre>
+      </details>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">This example uses compiler-generated file diagnostics and is verified against the published native CLI in the website tests. A directory report has <code>kind: 'project'</code>, the supplied <code>source.directory</code>, a global <code>ok</code>, sorted <code>files</code> and discovery <code>diagnostics</code>.</p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[var(--muted)]">
+        <li>Each <code>files</code> entry retains the single-file schema. Paths are relative to the selected root with <code>/</code> separators; source ranges remain UTF-16.</li>
+        <li>Source failures live in <code>files[].diagnostics</code>. The top-level array is for discovery/selection errors, so it can be empty while <code>ok</code> is false.</li>
+        <li>All file results are returned, including successes. One bad file does not prevent checking its neighbors.</li>
+        <li>Any operational error takes precedence and exits 2. Zero selected files is <code>MATE_PROJECT_EMPTY</code>, also exit 2, rather than a successful empty CI run.</li>
+      </ul>
+      <h3 class="mt-6 text-lg font-semibold">Choose the source tree explicitly</h3>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Descendant directories named <code>.git</code>, <code>node_modules</code>, <code>dist</code>, <code>build</code> and <code>.mate</code> are skipped at any depth. Discovered symlinks and special files are skipped; other hidden sources are included. An explicitly selected root is traversed even if named <code>dist</code>. Qualify workflow names such as <code>mate ./build --check</code>.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Repeat <code>--exclude</code> for exact root-relative files or directories, using <code>/</code> separators on every platform. For example, use <code>--exclude src/fixtures</code> with root <code>.</code>, or <code>--exclude fixtures</code> with root <code>src</code>. A directory exclusion includes its descendants; <code>test</code> does not match <code>testing</code>.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Exclusions are paths, not glob patterns. Absolute paths, parent traversal and excluding the entire root are errors. Selection uses these defaults and explicit exclusions; it does not load <code>.gitignore</code> or execute <code>mate.config.mjs</code>.</p>
+      <h3 class="mt-6 text-lg font-semibold">Add a project script</h3>
+      <pre class={codeClass}><code>{`{
+  "scripts": {
+    "check": "mate . --check --exclude fixtures"
+  }
+}`}</code></pre>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Run <code>bun run check</code> in CI before your build. Preserve its nonzero exit status; use JSON mode when collecting machine-readable results. Directory discovery belongs to the native CLI. The JS/WASM <code>check(source, file?)</code> API continues to validate supplied source strings.</p>
+      <p class="mt-4 text-sm leading-7 text-[var(--muted)]">See the <a class="font-semibold underline underline-offset-4" href={`https://github.com/getmatedev/mate/blob/v${mateVersion}/vault/docs/tooling/project-check.md`}>project report schema and discovery codes</a> for the complete contract.</p>
     </section>
 
     <section id="read-a-report" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
@@ -96,7 +141,7 @@ bunx mate src/check-counter.mate --check --json`}</code></pre>
 
     <section id="boundaries" class="glass min-w-0 scroll-mt-28 rounded-2xl p-5 md:p-8">
       <h2 class="text-2xl font-bold">Understand what passed</h2>
-      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Checking reuses existing syntax, component-model and shadow rules. It reports the first failure in that order, not every possible issue. It never executes source, follows imports, checks JavaScript types, performs a project-wide analysis or fixes code automatically.</p>
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">Checking reuses existing syntax, component-model and shadow rules. It reports the first failure in that order per file; directory mode continues across files. It never executes source, follows imports, checks JavaScript types or fixes code automatically. Files are validated independently rather than through a cross-component dependency graph.</p>
       <p class="mt-3 text-sm leading-7 text-[var(--muted)]">A successful check does not prove runtime behavior or cross-file compatibility. Unknown requiredness and emitted-event contracts remain unknown; informational <a class="font-semibold underline underline-offset-4" href="/docs/manifest">manifest metadata</a> is not a check error.</p>
       <p class="mt-4 text-sm leading-7 text-[var(--muted)]">See the <a class="font-semibold underline underline-offset-4" href={`https://github.com/getmatedev/mate/blob/v${mateVersion}/vault/docs/tooling/static-check.md`}>schema and stable code catalog</a> and <a class="font-semibold underline underline-offset-4" href={`https://github.com/getmatedev/mate/releases/tag/v${mateVersion}`}>Mate {mateVersion} release notes</a>.</p>
     </section>

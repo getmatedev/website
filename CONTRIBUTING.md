@@ -75,6 +75,10 @@ on the site, which comes from the pinned runtime dependencies.
 - Keep check-guide sources in `src/examples/check.mjs`; the build and examples tests
   use the real public checker. Verify coded Unicode ranges, keyboard navigation,
   invalid-source recovery and mobile layouts through `/docs/check` and Playground.
+- The project-report example is a fixed documentation fixture, not a JS discovery
+  API. `tests/project-check.test.mjs` writes its shared tree to a temporary directory
+  and compares the displayed aggregate with the published native CLI, including
+  exclusions and empty-project exits. Build-time file facts use the real WASM checker.
 - Exercise compile/preview interaction when changing runtime dependencies.
 - Keep source, release, documentation, and reporting links current.
 - Use conventional PR titles and include `## Summary` and `## Test Plan`.

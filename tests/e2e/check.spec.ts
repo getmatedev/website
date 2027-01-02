@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { checkExample, fixedCheckExample } from '../../src/examples/check.mjs';
+import { checkExample, fixedCheckExample, projectCheckExample } from '../../src/examples/check.mjs';
 import packageJson from '../../package.json' with { type: 'json' };
 
 test('check guide shows the real JSON report and opens navigable diagnostics with recovery', async ({ page }, testInfo) => {
@@ -15,6 +15,16 @@ test('check guide shows the real JSON report and opens navigable diagnostics wit
   expect(report.source.file).toBe(checkExample.filename);
   expect(report.diagnostics[0]).toMatchObject({ code: 'MATE_PROP_READONLY', severity: 'error',
     range: { start: { line: 1, character: 33 }, end: { line: 1, character: 38 } } });
+  await page.getByText('View the project JSON report', { exact: true }).click();
+  const project = JSON.parse((await page.locator('#project-check-report code').textContent())!);
+  expect(project.kind).toBe('project');
+  expect(project.ok).toBe(false);
+  expect(project.source.directory).toBe('.');
+  expect(project.files.map((file: any) => file.source.file)).toEqual(projectCheckExample.files.map(file => file.filename));
+  expect(project.files[0].ok).toBe(true);
+  expect(project.files[1]).toEqual(report);
+  await expect(page.locator('#project-check')).toContainText('MATE_PROJECT_EMPTY');
+  await expect(page.locator('#project-check')).toContainText('--exclude fixtures');
   await page.screenshot({ path: testInfo.outputPath('check-guide.png'), fullPage: true });
   await page.getByRole('link', { name: 'Try this diagnostic', exact: true }).click();
   expect(new URL(page.url()).searchParams.get('snippet')).toBe(checkExample.source);
@@ -48,6 +58,9 @@ for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/docs/check');
     await expect(page.getByRole('heading', { name: 'Find errors before running code.' })).toBeVisible();
+    await page.getByRole('link', { name: 'Check a directory', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Check a directory for CI', exact: true })).toBeVisible();
+    await expect(page.locator('#project-check')).toContainText('MATE_PROJECT_EMPTY');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     await page.getByRole('link', { name: 'Try this diagnostic', exact: true }).click();
     const frame = page.frameLocator('#playground-root > iframe');
