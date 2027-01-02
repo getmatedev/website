@@ -85,6 +85,10 @@ on the site, which comes from the pinned runtime dependencies.
   snapshot identity and invalid-source diagnostics in `tests/graph.test.mjs`, and
   exercise keyboard disclosure and mobile overflow in the graph browser suite.
 - Keep source, release, documentation, and reporting links current.
+- Keep repair-plan examples in `src/examples/repair-plans.mjs`. Display actual
+  compiler reports/alternatives, verify native equality and label manually chosen
+  corrections explicitly. Check their validity separately from plan availability,
+  and cover statuses, keyboard disclosure and mobile layouts in browser tests.
 - The skills guide reads its catalog and complete Markdown from the public compiler.
   Verify exact release identity and native/WASM equality in `tests/skills.test.mjs`,
   compile the embedded language examples, and test keyboard disclosure/mobile layout.
