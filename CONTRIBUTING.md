@@ -80,6 +80,10 @@ on the site, which comes from the pinned runtime dependencies.
   and compares the displayed aggregate with the published native CLI, including
   exclusions and empty-project exits. Build-time file facts use the real WASM checker.
 - Exercise compile/preview interaction when changing runtime dependencies.
+- Keep graph-guide sources in `src/examples/graph.mjs`; build-time JSON and edge
+  tables must come from the public compiler. Verify exact native/WASM equality,
+  snapshot identity and invalid-source diagnostics in `tests/graph.test.mjs`, and
+  exercise keyboard disclosure and mobile overflow in the graph browser suite.
 - Keep source, release, documentation, and reporting links current.
 - Use conventional PR titles and include `## Summary` and `## Test Plan`.
 
